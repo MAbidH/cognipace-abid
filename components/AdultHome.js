@@ -54,6 +54,12 @@ export default async function AdultHome() {
         </section>
 
         <section className="card rise" style={{ marginTop: 16 }}>
+          <div className="eyebrow">practice · tax centre clerical test</div>
+          <p className="small soft" style={{ margin: "4px 0 8px" }}>Six timed subtests, the real limits, fresh questions every run. A full test is 60 minutes; a sprint is 3.</p>
+          <a className="btn" href="/drill">Open the TCCT drill</a>
+        </section>
+
+        <section className="card rise" style={{ marginTop: 16 }}>
           <div className="eyebrow">career path · in order</div>
           <p className="small soft" style={{ margin: "4px 0 6px" }}>CRA and finance. This is the focus.</p>
           {career.map((m) => <Row key={m.id} m={m} p={byId[m.id] || { status: "locked", step_index: 0 }} isCur={cur?.module.id === m.id} />)}

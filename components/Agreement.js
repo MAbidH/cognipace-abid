@@ -26,7 +26,7 @@ export default function Agreement({ title, rules, promises, minWords }) {
   return (
     <>
       {data?.fresh && <Confetti pieces={120} seconds={3.5} />}
-      <div className="eyebrow" style={{ color: "var(--cyan)" }}>from 4 December</div>
+      <div className="eyebrow" style={{ color: "var(--cyan)" }}>from 3 December</div>
       <h2 style={{ marginTop: 4 }}>{title}</h2>
       <div className="card" style={{ marginTop: 12 }}>
         <div className="eyebrow">what I do</div>

@@ -596,6 +596,307 @@
   "track": "career"
  },
  {
+  "id": "QS1",
+  "phase": "Security",
+  "title": "Quantum-safe: the cryptography migration, from zero",
+  "hook": "Every bank, government and company has to replace the encryption a future quantum computer could break - and almost nobody knows how to find it, rank it and plan the move. That work needs no physics. It needs someone who understands what cryptography does, where it hides and how to explain the risk to a manager. In twelve short steps you go from 'what is a hash' to writing a migration brief, with your own Dell as the lab.",
+  "read": {
+   "url": "https://www.cyber.gc.ca/en/guidance/preparing-your-organization-quantum-threat-cryptography-itsap00017",
+   "title": "Read: Canadian Centre for Cyber Security - Preparing your organization for the quantum threat to cryptography (ITSAP.00.017, two pages)"
+  },
+  "gift": {
+   "for": "the next ten years of your career",
+   "what": "nothing to save - you keep the skill: you can say what a quantum computer breaks, find the cryptography in a system, rank the risk and brief a manager on the move"
+  },
+  "taught": "what a quantum computer threatens and what it does not (Shor's algorithm breaks RSA, Diffie-Hellman and elliptic curves; Grover's only weakens symmetric keys and hashes, so AES-256 and SHA-256 stay); harvest now, decrypt later; hashes (sha256sum, the avalanche effect); symmetric versus public-key encryption and why real systems use both; digital signatures (sign, verify, tamper) with Ed25519; TLS and certificates read with openssl s_client (signature algorithm, key type, expiry, chain of trust); post-quantum cryptography already on his own machine (X25519MLKEM768 in the browser, sntrup761x25519 in OpenSSH, the OpenSSL version); the NIST standards FIPS 203 ML-KEM, FIPS 204 ML-DSA and FIPS 205 SLH-DSA, their larger sizes, hybrid mode and crypto-agility; Mosca's inequality and ranking data by how long it must stay secret; Canada's roadmap ITSM.40.001 (plans April 2026, high-priority systems end of 2031, the rest end of 2035; preparation, identification, transition), the Treasury Board notice of 9 Oct 2025 and OSFI's five phases (March 2026); a cryptographic inventory of his own systems; reading quantum headlines (physical versus logical qubits, preprint versus machine) and how Bitcoin is exposed (revealed public keys, BIP-360 a draft); a one-page migration brief for a non-technical manager and his own next twelve months",
+  "steps": [
+   {
+    "id": "QS1-L1",
+    "kind": "lesson",
+    "title": "The threat in one picture: what breaks and what does not",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Say what a quantum computer would break (public-key cryptography: RSA, Diffie-Hellman, elliptic curves - by Shor's algorithm) and what it only weakens (symmetric keys and hashes - by Grover's algorithm, so AES-256 and SHA-256 stay safe)",
+     "Explain 'harvest now, decrypt later' in one sentence and why it makes the problem a today problem"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the whole field in one picture; because nearly every scary headline mixes up what is at risk, and a person who can sort it in two sentences is already ahead of most managers; for every step after this. ONE IDEA: cryptography has two families. Symmetric (one shared secret key, e.g. AES) and hashes (fingerprints, e.g. SHA-256) are only weakened - Grover's algorithm roughly halves their strength, so AES-256 is still strong. Public-key cryptography (two keys, a public one and a private one: RSA, Diffie-Hellman, elliptic curves) rests on maths problems that Shor's algorithm solves on a large enough quantum computer - that family must be REPLACED. No such machine exists today (say so plainly); the replacement is called post-quantum cryptography (PQC) and it runs on ordinary computers. Harvest now, decrypt later: an attacker can record encrypted traffic today and decrypt it years later, so data that must stay secret for a long time is already exposed. No physics needed - do not teach qubits here. HE DOES: in chat, sorts six items into 'must be replaced' or 'stays, maybe with a bigger key': RSA, AES-256, SHA-256, elliptic-curve signatures (what Bitcoin uses), Diffie-Hellman key exchange, a 256-bit random symmetric key. Then states harvest-now-decrypt-later in his own sentence with one example of data that matters in 15 years (e.g. tax or health records) and one that does not (today's weather page). EVIDENCE TO CLOSE: six items sorted right with the reason (Shor or Grover) for each family, the harvest sentence, the two examples. Boundary Question: a headline says 'quantum computers will break all encryption' - what is wrong with it (only public-key cryptography is broken; symmetric encryption and hashes survive with large keys, and replacements for the broken part are already standardized).",
+    "links": [
+     {
+      "url": "https://www.cyber.gc.ca/en/guidance/preparing-your-organization-quantum-threat-cryptography-itsap00017",
+      "label": "Cyber Centre - the quantum threat to cryptography (ITSAP.00.017)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L2",
+    "kind": "lesson",
+    "title": "Quick win: a hash is a fingerprint",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Run sha256sum on the Dell, change one character and see the whole hash change (the avalanche effect); say what a hash is for: checking that data has not changed",
+     "Explain why hashes survive quantum computers (no hidden maths shortcut to attack; a long output is enough)"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the simplest building block, by hand; because hashes sit inside signatures, certificates, passwords and Bitcoin, and seeing one in his own terminal makes the rest concrete; for signatures (L4) and Bitcoin (L11). ONE IDEA: a hash function turns any input into a fixed-length fingerprint; the same input always gives the same hash, a tiny change gives a completely different one, and you cannot run it backwards. HE DOES (Ubuntu terminal, Ctrl+Alt+T): echo -n 'pay Abid 100' | sha256sum   then   echo -n 'pay Abid 900' | sha256sum   and compares. He tells the tutor the first six characters of each hash and what he noticed. Then he answers: a download page shows a SHA-256 next to the file - what is it for? Nothing is saved. EVIDENCE TO CLOSE: both commands run (first six characters of each reported, they differ), 'same input same hash / one change, all change / one way' in his words, the download-check use. Boundary Question: is a hash encryption (no - there is no key and no way back; it proves data is unchanged, it does not hide it).",
+    "links": [
+     {
+      "url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111",
+      "label": "Cyber Centre - approved cryptographic algorithms (ITSP.40.111); look for SHA-2 and AES"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L3",
+    "kind": "lesson",
+    "title": "Two kinds of keys: why real systems use both",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Explain symmetric encryption (one shared key, fast, e.g. AES-256) and its problem: how do two strangers agree on the key over the internet",
+     "Explain public-key cryptography (a public key anyone can see, a private key only the owner holds) and that real systems use public-key only to agree on a symmetric key, then AES for the data"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the reason the broken family matters so much; because the quantum-vulnerable part is exactly the step that lets strangers set up a secret, so it is in every web visit, VPN and software update; for TLS (L5) and the new standards (L7). ONE IDEA: symmetric encryption is a locked box with one key - fast and quantum-resistant at 256 bits, but both sides need the same key first. Public-key cryptography solves the meeting problem: anyone can use your public key, only your private key undoes it. So every secure connection does two things: a key exchange (public-key, the part to replace) and then bulk encryption (AES, the part that stays). Analogy he will like: the key exchange is the armoured-car delivery of the safe's key; AES is the safe. HE DOES (terminal, practice only): openssl rand -hex 32   - that is a 256-bit symmetric key; he counts the characters (64 hex = 256 bits) and does NOT paste it into chat, only says he made one. Then in chat: explains to the tutor, as if to a co-worker, why a website cannot just use AES alone, and which of the two steps a quantum computer attacks. EVIDENCE TO CLOSE: symmetric vs public-key in his words, the meeting problem, 'public-key agrees the key, AES protects the data', the attacked step named (key exchange). Boundary Question: if AES-256 is safe, why is traffic recorded today still at risk (because the AES key was agreed with a quantum-vulnerable key exchange - break that later and you get the AES key).",
+    "links": [
+     {
+      "url": "https://quantum.cloud.ibm.com/learning/courses/quantum-safe-cryptography",
+      "label": "IBM Quantum Learning - Practical introduction to quantum-safe cryptography (free course; read the symmetric and asymmetric lessons)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L4",
+    "kind": "lesson",
+    "title": "Signatures: sign, verify, tamper",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Create a throwaway Ed25519 key pair in /tmp, sign a message, verify it, change the message and watch verification fail",
+     "Say what a signature proves (who signed, and that nothing changed) and that today's signature schemes (RSA, ECDSA, Ed25519) are in the family Shor's algorithm breaks"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the second job of public-key cryptography, by hand; because signatures are what prove a website, a software update, a bank message or a Bitcoin payment is real - and a forged signature is worse than a read secret; for certificates (L5), the standards (L7) and Bitcoin (L11). ONE IDEA: the private key signs, the public key verifies. If a quantum computer can work out the private key from the public key, it can sign as you. HE DOES (terminal; throwaway files in /tmp, nothing kept, nothing pasted into chat): cd /tmp ; openssl genpkey -algorithm ED25519 -out k.pem ; openssl pkey -in k.pem -pubout -out k.pub ; echo 'pay Abid 100' > m.txt ; openssl pkeyutl -sign -inkey k.pem -rawin -in m.txt -out m.sig ; openssl pkeyutl -verify -pubin -inkey k.pub -rawin -in m.txt -sigfile m.sig   (it prints 'Signature Verified Successfully'). Then he changes 100 to 900 in m.txt and verifies again - it fails. If a command errors, the tutor helps him read the error, one command at a time. He reports the two results in words. This is terminal practice, not a file to hand in. EVIDENCE TO CLOSE: verified once, failed after the change (both reported), 'private signs, public verifies', what a signature proves, and that this family must be replaced. Boundary Question: which is the bigger danger from a quantum computer - reading an old message or forging a signature on a software update (forging: it lets an attacker install anything on every machine that trusts the update; and unlike secrecy, forgery needs the machine to exist at the time - so signatures can move a little later than key exchange, but long-lived ones cannot wait).",
+    "links": [
+     {
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "label": "NIST - Post-Quantum Cryptography project (the official source for the new standards)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L5",
+    "kind": "lesson",
+    "title": "Where cryptography lives: TLS and the certificate",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Read a public website's certificate from the terminal and find four facts: who it is for, who issued it, when it expires, and its public-key and signature algorithms",
+     "Describe the two cryptographic jobs in every HTTPS connection - key exchange (secrecy) and the certificate signature (identity) - and say both use quantum-vulnerable algorithms today"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the place most of the world's public-key cryptography actually runs; because a migration starts with 'show me where it is', and TLS certificates are the first thing an inventory looks at; for the inventory (L10). ONE IDEA: when a browser opens an https site it (1) agrees a secret key with the server - the key exchange - and (2) checks the server's certificate, a signed statement 'this public key belongs to this site', signed by a certificate authority the browser already trusts. Reading a certificate is something every visitor's browser does; it is not probing. Only public sites he would visit anyway - never an employer's internal systems. HE DOES (terminal): openssl s_client -connect www.canada.ca:443 -servername www.canada.ca </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -text | head -30   and tells the tutor: the subject, the issuer, the expiry date, the 'Public Key Algorithm' and the 'Signature Algorithm' lines. Then he says for each algorithm whether it is in the family to be replaced. EVIDENCE TO CLOSE: the four facts read from real output, the two jobs named, both algorithms correctly marked quantum-vulnerable (RSA or elliptic curve). Boundary Question: the certificate expires in under a year - does that make the quantum problem smaller for certificates than for stored secret data (yes for the leaf certificate: it is replaced often, so it can switch algorithm at a renewal; no for the root certificates and for recorded traffic, which live for many years).",
+    "links": [
+     {
+      "url": "https://www.cyber.gc.ca/en/guidance/guidance-securely-configuring-network-protocols-itsp40062",
+      "label": "Cyber Centre - securely configuring network protocols (ITSP.40.062); the TLS section"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L6",
+    "kind": "lesson",
+    "title": "Quick win: post-quantum is already on your Dell",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Show that his browser already uses a hybrid post-quantum key exchange (X25519MLKEM768) and that OpenSSH on Ubuntu offers one too (sntrup761x25519)",
+     "Check the OpenSSL version and explain why the same site gives a post-quantum key exchange in the browser but a classical one from the openssl command"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: proof that the migration has started and he can see it; because 'is this system already quantum-safe' is the question an analyst answers all day, and the answer depends on BOTH ends and their versions; for the standards (L7) and the inventory (L10). ONE IDEA: a connection is only post-quantum if the client and the server both support it. Browsers were updated first; many other programs were not. HE DOES: (1) opens https://pq.cloudflareresearch.com in Firefox on the Dell and reads whether his connection used post-quantum key agreement. (2) terminal: ssh -Q kex | grep -i -E 'mlkem|sntrup'   and reports the lines. (3) terminal: openssl version   then   openssl s_client -connect www.cloudflare.com:443 </dev/null 2>/dev/null | grep -i -E 'Temp Key|group'   and reports what key exchange it shows. Ubuntu 24.04 ships OpenSSL 3.0, which has no ML-KEM (it arrived in OpenSSL 3.5), so the command line shows a classical X25519 exchange while the browser shows the hybrid one - if his output differs, the tutor works from what he actually sees and does not insist. EVIDENCE TO CLOSE: the browser result, the ssh line(s), the OpenSSL version and its key exchange, and his one-sentence explanation of why browser and command line differ. Boundary Question: a manager says 'our website supports post-quantum, so we are done' - what is missing (every client and internal system that connects must support it too, plus signatures and certificates, stored data, VPNs, email and backups - the website is one row of the inventory).",
+    "links": [
+     {
+      "url": "https://pq.cloudflareresearch.com/",
+      "label": "Cloudflare Research - is my connection post-quantum? (test page)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L7",
+    "kind": "lesson",
+    "title": "The new standards: ML-KEM, ML-DSA, SLH-DSA",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Name the three NIST standards published in August 2024 and the job of each: FIPS 203 ML-KEM (key exchange), FIPS 204 ML-DSA (signatures), FIPS 205 SLH-DSA (hash-based signatures, the conservative backup)",
+     "Explain the two practical costs and one habit: larger keys and signatures; 'hybrid' mode (an old and a new algorithm together during the move); and crypto-agility (being able to swap an algorithm without rebuilding the system)"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the names he will see in every plan, vendor sheet and job posting; because knowing which standard does which job, and what it costs, is what separates someone who read a headline from someone who can review a migration plan; for Canada's roadmap (L9) and the brief (L12). ONE IDEA: the replacements are ordinary software built on different maths (mostly lattices). ML-KEM replaces the key exchange; ML-DSA replaces signatures; SLH-DSA is a second signature scheme built only on hashes, slower and bigger but resting on the safest assumption. More are coming (FN-DSA as FIPS 206 when finalized; HQC chosen in 2025 as a backup key-exchange) - he only needs to know they exist. THE COST: sizes. An X25519 public key is 32 bytes; an ML-KEM-768 public key is 1,184 bytes. An Ed25519 signature is 64 bytes; an ML-DSA-65 signature is 3,309 bytes. That is fine for a web page and hard for small devices, smart cards and blockchains. HYBRID: X25519MLKEM768 (what he saw in L6) runs the old and the new together, so the connection is safe if either holds. CRYPTO-AGILITY: build systems so the algorithm is a setting, not a rebuild. HE DOES: in chat, a three-row table from memory (standard, old algorithm it replaces, job), then two sentences: why sizes matter for one concrete thing (he picks: a bank card chip, a Bitcoin block, an old router), and what hybrid protects against. EVIDENCE TO CLOSE: three standards with the right jobs, one size comparison with numbers, hybrid and crypto-agility in his words. Boundary Question: why not switch everything to the new algorithms alone, today (they are young - hybrid keeps the proven protection in case a flaw is found in a new one; and many devices and partners do not support them yet).",
+    "links": [
+     {
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "label": "NIST - Post-Quantum Cryptography project (FIPS 203, 204, 205)"
+     },
+     {
+      "url": "https://quantum.cloud.ibm.com/learning/courses/quantum-safe-cryptography",
+      "label": "IBM Quantum Learning - free course; the NIST standardization and hybrid cryptography lessons"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L8",
+    "kind": "lesson",
+    "title": "Ranking the risk: Mosca's inequality",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "State Mosca's inequality: if X (years the data must stay secret) + Y (years the migration takes) is greater than Z (years until a quantum computer that breaks today's keys), the organization is already late",
+     "Rank five kinds of data by urgency and justify the order with X, Y and Z"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the one formula of the field - and it is a business formula, not a maths one; because nobody knows Z, and the analyst's value is turning that uncertainty into an order of work a manager can fund; for the inventory (L10) and the brief (L12). This is where his BBA is an advantage. ONE IDEA: X + Y > Z means trouble. X is set by the data (a tax or health record: decades; a one-time login code: minutes). Y is set by the organization (large migrations take many years - Canada's own plan runs to 2035). Z is unknown: published estimates of the machine needed keep falling (L11), and careful bodies plan for the early 2030s. He does not predict Z; he shows which systems are late even on a generous Z. HE DOES: ranks in chat, most urgent first, with X for each: (a) a citizen's tax and identity records, (b) a restaurant's daily specials page, (c) a 25-year mortgage contract signed digitally, (d) a one-time bank login code, (e) the root signing key that approves a company's software updates. Then works one made-up case: data must stay secret 15 years, migration will take 6, the planner assumes a quantum computer in 10 - is the organization late and by how much (15 + 6 = 21 > 10: yes, by 11 years - it should have started already). EVIDENCE TO CLOSE: the inequality stated, a defensible ranking with reasons (a, c and e high; b and d low), the worked case right. Boundary Question: Z is uncertain - is 'wait until we know' a reasonable plan (no: Y is long and harvest-now-decrypt-later means long-secret data is exposed from the day it is sent; the cheap first step, an inventory, is worth doing whatever Z turns out to be).",
+    "links": [
+     {
+      "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
+      "label": "OSFI - Quantum Readiness Phases and Timelines (March 2026)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L9",
+    "kind": "lesson",
+    "title": "Canada's plan, and where a business graduate fits",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Give the Government of Canada milestones from the Cyber Centre roadmap ITSM.40.001: an initial departmental plan by April 2026, annual progress reports from then, high-priority systems migrated by the end of 2031, remaining systems by the end of 2035 - and the three phases: preparation, identification, transition",
+     "Name who does the work (an executive lead, a technical lead, and a committee that includes finance, procurement, project management and asset management) and OSFI's five phases for financial institutions"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the real, dated programme in the country he works in; because this is where the jobs are for the next ten years, and the roadmap itself says the committee needs non-technical people; for the inventory (L10), the brief and his own path (L12). ONE IDEA: the roadmap (published June 2025) covers non-classified federal systems; a Treasury Board security notice effective 9 Oct 2025 made it an obligation. Phases: preparation (the plan: roles, money, training, procurement rules), identification (find the cryptography, build the inventory), transition (upgrade, replace, tunnel or isolate). OSFI's bulletin for banks and insurers (March 2026) has five phases: build competency and awareness; inventory cryptographic assets; assess risk and write the migration plan; execute the transition; test, validate and anticipate - and notes that standard-setters generally recommend readiness by 2035. Notice how much of this is planning, procurement, budgeting and reporting - business work that needs someone who understands the technical words. HONEST FRAMING: a tax-centre clerk role is not a PQC role; the lesson is where the work exists and what it asks for, so he can aim at it over years. At work he does his assigned job only and never looks into his employer's systems out of interest. HE DOES: reads the milestones section of the roadmap page, then in chat gives the four dates, the three phases with one line each, and picks the two parts of the programme where a business graduate with crypto vocabulary adds the most (e.g. procurement clauses, inventory and reporting) with a reason. EVIDENCE TO CLOSE: four milestones right, three phases, OSFI's five named, his two picks with reasons. Boundary Question: procurement is listed in the preparation phase - why does a contract matter to cryptography (a system bought today may run past 2035; if the contract does not require PQC support or an upgrade path, the department pays twice or is stuck with a system it cannot migrate).",
+    "links": [
+     {
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "label": "Cyber Centre - Roadmap for the migration to PQC for the Government of Canada (ITSM.40.001)"
+     },
+     {
+      "url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
+      "label": "Treasury Board - Security Policy Implementation Notice on migrating to PQC (effective 9 Oct 2025)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L10",
+    "kind": "lesson",
+    "title": "Your hands: a cryptographic inventory of your own world",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Build a six-row cryptographic inventory of systems he owns or uses, with the roadmap's key columns: the system, where it uses cryptography, the algorithm if he can see it, how long its data must stay secret, who controls the upgrade (him or a vendor), and a priority",
+     "Explain why an inventory comes before any fix, and which rows he can act on himself"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the actual first deliverable of every migration, done small; because the Cyber Centre roadmap makes the inventory the centre of the identification phase, and having done one - even on six systems - is what he can talk about in an interview; for the brief (L12). ONE IDEA: you cannot migrate what you have not found. The roadmap's inventory records, per system: the components that use cryptography, vendor and version, the security controls that depend on it, the current configuration, dependencies, contract and refresh dates, a responsible contact and whether it is a priority. For his own world, six columns are enough. ONLY HIS OWN THINGS and public facts - nothing about an employer, no account numbers, no passwords, no seed phrases; a bank is listed as 'my bank's app', not by account. HE DOES: types the inventory in chat, one line per system, for six of: the Dell (disk and ssh), his phone, his home Wi-Fi router, his email account, his bank's app, his learning site cognipace-abid (https), his crypto or brokerage holdings, a messaging app. For each: where the cryptography is, the algorithm if visible (from L5/L6 he can check a site's certificate and key exchange; for the rest 'vendor - not visible' is a valid entry), secrecy lifetime, who controls the upgrade, priority high/medium/low with one reason. Then he marks which rows he can act on (keep software updated, prefer services that publish a PQC plan) and which he can only ask a vendor about. The answer lives in the chat - no file. EVIDENCE TO CLOSE: six rows with all six columns, at least two algorithms actually checked, priorities justified with the L8 logic, the act/ask split. Boundary Question: most of his rows say 'vendor controls the upgrade' - what does that tell an organization with hundreds of systems (the migration is mostly a vendor and contract management job: ask each supplier for its PQC roadmap and write it into renewals).",
+    "links": [
+     {
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "label": "Cyber Centre roadmap - the identification phase and what an inventory records"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L11",
+    "kind": "lesson",
+    "title": "Reading the headlines: qubits, preprints and Bitcoin",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Read a quantum headline with three questions: physical or logical qubits; an estimate on paper or a machine that exists; peer-reviewed or a preprint",
+     "Explain how Bitcoin is exposed (coins whose public key is already visible on the chain can be forged against; hashing alone hides the rest until they are spent) and the state of its fix (BIP-360, merged as a draft in February 2026, not activated)"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: calm, exact reading of news that moves markets; because he holds crypto-linked investments and was shaken by a drop - the skill is to separate what changed in the world from what changed in the mood; for his finance modules and every future conversation on this. NOT INVESTMENT ADVICE: the tutor never says buy, sell or hold; it teaches the mechanism. ONE IDEA, part 1 - estimates: papers estimate how big a machine would be needed. In 2025 a Google researcher estimated under a million noisy physical qubits to factor RSA-2048 in under a week; 2026 preprints go lower with special hardware designs (about 100,000; one, on 'cat qubits', about 23,000 and for a 256-bit elliptic curve about 30,000 in about an hour) - these are designs on paper, some not yet peer-reviewed, and no machine of that kind exists; today's machines have on the order of a hundred to a few thousand physical qubits without the error correction needed. The trend (estimates falling) is the real news, and it is why planners do not wait. Facts as of 3 Dec 2026 - he checks the date of anything he reads. Part 2 - Bitcoin: a Bitcoin payment is authorized by an elliptic-curve signature. An address is usually a HASH of the public key, so the public key is hidden until the coins are spent; coins in very old 'pay to public key' outputs, in reused addresses, and in Taproot outputs show the public key already, and those are the exposed ones. The fix needs new address types and post-quantum signatures (large - see L7 sizes) and agreement across the network; BIP-360 is the first step, a draft, and the hard questions (how to move everyone, what to do with coins that never move) are open. Ordinary banking has the same migration to do, but with a central party that can order the upgrade. HE DOES: the tutor gives him two made-up headlines ('Startup says 20,000 qubits break Bitcoin in an hour' and 'Lab runs record 1,000-qubit processor') and he asks the three questions of each in chat and says what, if anything, changed in the real risk. Then he explains in three sentences which Bitcoin coins are exposed first and why the upgrade is slow. Last, his own lesson in one sentence about holding one concentrated, leveraged position (his words, no figures needed). EVIDENCE TO CLOSE: the three questions applied to both headlines, exposed-coin types named with the hash reason, BIP-360 status right (draft, not active), his one sentence. Boundary Question: if a quantum computer could forge signatures tomorrow, would only Bitcoin be in trouble (no - bank logins, software updates, payment networks and government systems use the same family of signatures; the difference is who can order and coordinate the fix).",
+    "links": [
+     {
+      "url": "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not",
+      "label": "Cointelegraph - what BIP-360 changes and what it does not (March 2026 explainer; news site, read critically)"
+     },
+     {
+      "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+      "label": "The Quantum Insider - a 2026 resource estimate (press release: practise the three questions on it)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-L12",
+    "kind": "lesson",
+    "title": "The brief, and your next twelve months",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Write, in chat, a brief of about 150 words to a non-technical manager of a small accounting firm: what the quantum risk is, why act now, and the first three actions with an owner for each",
+     "Choose his own next three learning steps and say what each gives him"
+    ],
+    "tutor_brief": "He is Abid: BBA, full-time work, a beginner with computers who runs Ubuntu 24.04 on his own Dell, starting a federal tax-centre job; he wants short, direct steps and answers in chat. WHAT/WHY/WHAT FOR: the deliverable that gets a person noticed - a clear page a manager can act on; because the scarce skill in this migration is translation between the technical and the business side, which is exactly where his degree and this module meet; for the checkpoint and for real conversations at work, in interviews and with business owners he knows. ONE IDEA: a good brief has four parts - the risk in one sentence without jargon, why now (harvest now, decrypt later; long migrations; Canada's dates), three first actions that cost little (name an owner, build the inventory, ask every vendor for its PQC roadmap and put it in renewals), and what not to do (panic-buy products, wait for certainty). HE DOES: writes the brief in the chat. The tutor reviews it like an editor: cuts jargon, checks every claim against L1-L11, asks for one rewrite. Then he picks his next three steps from: the free IBM course 'Practical introduction to quantum-safe cryptography' (free account, a badge exam at the end - he never types a card number; if a page asks for payment he stops), IBM's free three-hour 'Fundamentals of Encryption & Quantum-Safe Techniques', the Python and Linux modules on this hobby track (to script an inventory later), a general security certificate such as CompTIA Security+ (costs money - a later decision that is his alone), and rereading the Cyber Centre roadmap when it is updated. WORK RULE, said once and plainly: in a federal job he does his assigned work, never tests or explores the employer's systems, and raises his interest the proper way - with his team leader, in his learning plan, and through posted IT opportunities. EVIDENCE TO CLOSE: a brief of 130-180 words with the four parts, no error of fact, rewritten once; three next steps chosen with a reason each. Boundary Question: the manager replies 'our IT supplier handles security, this is not our problem' - what is his one-sentence answer (the supplier runs the systems, but the firm owns the risk and the client data: ask the supplier in writing for its PQC roadmap and dates, and put it in the contract).",
+    "links": [
+     {
+      "url": "https://quantum.cloud.ibm.com/learning/courses/quantum-safe-cryptography",
+      "label": "IBM Quantum Learning - Practical introduction to quantum-safe cryptography (free)"
+     },
+     {
+      "url": "https://catalog.skills.network/2766",
+      "label": "IBM Skills Network - Fundamentals of Encryption & Quantum-Safe Techniques (free, about 3 hours)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "QS1-C",
+    "kind": "check",
+    "title": "Quantum-safe checkpoint",
+    "skills": [
+     "shor-vs-grover-what-breaks",
+     "harvest-now-decrypt-later",
+     "hash-properties",
+     "symmetric-vs-public-key",
+     "key-exchange-then-aes",
+     "signature-sign-verify",
+     "forgery-vs-secrecy-risk",
+     "tls-two-jobs",
+     "reading-a-certificate",
+     "both-ends-must-support-pqc",
+     "hybrid-key-exchange",
+     "fips-203-204-205-jobs",
+     "pqc-size-cost",
+     "crypto-agility",
+     "mosca-inequality",
+     "ranking-data-by-secrecy-lifetime",
+     "canada-roadmap-milestones",
+     "three-migration-phases",
+     "osfi-five-phases",
+     "inventory-columns",
+     "vendor-and-procurement-role",
+     "reading-qubit-headlines",
+     "bitcoin-exposed-public-keys",
+     "bip-360-status",
+     "manager-brief-four-parts"
+    ],
+    "count": 16
+   },
+   {
+    "id": "QS1-T",
+    "kind": "teach",
+    "title": "Teach it back",
+    "prompt": "In the chat, explain the quantum migration to a friend who runs a small business and has read a frightening headline: what a quantum computer would break and what it would not; harvest now, decrypt later; the two jobs of cryptography in every https connection; the three new standards and what each replaces; why 'hybrid' is used during the move; Mosca's inequality with one example; Canada's dates (2026, 2031, 2035) and the three phases; what a cryptographic inventory is and why it comes first; which Bitcoin coins are exposed and why its fix is slow; and the first three actions you would give that friend. 15-20 sentences, plain English, exact names and dates. No investment advice."
+   }
+  ],
+  "track": "hobby"
+ },
+ {
   "id": "SETUP1",
   "phase": "Setup",
   "title": "Setup: your machine, your tools, your public record",

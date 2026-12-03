@@ -24,3 +24,11 @@
 
 ## 2 Dec 2026 - no file-saving busywork
 - Abid: the tutor made him save files about how CRA works - unnecessary. CRA1 rewritten: every step closes on what he does or says in chat (no cra/ binder, logs or README); Excel practice sheets stay as practice, nothing to save. Adult tutor prompt now forbids asking him to create/save/log notes or files outside hobby-track code steps.
+
+## 2 Dec 2026 (later) - Restart this step
+- The tutor kept insisting on the old .md step because the step's chat history still had it. Added an adult-only "Restart this step" button on the home page (POST /api/track {restart:true} deletes the current step's lesson chat only); the adult prompt now says the current brief beats earlier messages.
+
+## 3 Dec 2026 - QS1: quantum-safe cryptography migration (hobby track, first on the list)
+- What happened: his crypto-linked holdings fell and the quantum news worried him; he asked to turn it into a skill ("prepare me for this future").
+- What changed: new module QS1 (src/qs1.mjs, 12 lessons + checkpoint + teach-back, ~30 min each, chat answers, phase Security, track hobby, placed first in the hobby list). It teaches the migration, not physics: what breaks (Shor) and what stays (AES-256, SHA-256), harvest now decrypt later, hashes/keys/signatures/TLS by hand on the Dell, PQC already on his machine, FIPS 203/204/205, Mosca's inequality, Canada's roadmap ITSM.40.001 (plans Apr 2026, high-priority end 2031, rest end 2035) and OSFI's five phases, an inventory of his own systems, reading qubit headlines and Bitcoin's exposure (BIP-360 a draft), a manager's brief. Tutor prompt names QS1 and allows throwaway /tmp terminal practice. CRA1 stays the career path (he starts 14 Dec).
+- Rule learned: facts in QS1 are dated 3 Dec 2026 (qubit estimates and standards move) - re-check the linked official pages when revising. Never probe an employer's systems; no investment advice; no key or passphrase in the chat, practice ones included.

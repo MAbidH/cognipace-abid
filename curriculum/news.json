@@ -1,7 +1,36 @@
 {
   "_note": "THIS WEEK IN THE CYBER WORLD (Abid, 3 Nov 2026: 'she needs to know what's going on in the world, specially in cyberworld, with pictures and videos'). Real stories, every fact checked against two reputable sources (kept in sources, shown to her as 'where this comes from'). B1 English. Builder-defender: how the door was opened in one sentence, never a recipe; every story ends on the defence. Pictures are our own drawings (pic keys from components/Art.js WonderArt), never press photos. Videos: YouTube ids verified with oEmbed; shown as youtube-nocookie embeds. Refresh every week or two (newest first); keep about 10.",
-  "made": "2026-11-29",
+  "made": "2026-12-03",
   "items": [
+    {
+      "id": "news-20261130-claude-lattice",
+      "date": "2026-11-30",
+      "title": "An AI finds a new weak spot in the maths of tomorrow's locks - and nothing is broken today",
+      "pic": "logic",
+      "what": "On 30 November the AI company Anthropic published four research papers. An unreleased version of its AI, Claude, found a new way a future quantum computer could attack 'lattices' - the kind of maths behind two new encryption standards (called ML-KEM and ML-DSA) that the world is moving to. A group of 21 outside experts checked the work before it was made public. They say the attack does not break the standards as they are used today, and that everyone should keep moving to them.",
+      "how": "It is a theoretical attack. It only becomes faster than older attacks on problems far bigger than the ones real systems use, and it would need a quantum computer that nobody can build. No message, password or bank was opened.",
+      "defence": "Defenders do not wait for a lock to break. The company told experts and governments first, and only then the public - this is called responsible disclosure. Careful systems now use two different kinds of lock together (a 'hybrid'), so that if one kind of maths fails, the other still holds. The same idea as your second lock, 2FA.",
+      "words": [
+        {
+          "word": "encryption",
+          "means": "scrambling a message so only the person with the key can read it"
+        },
+        {
+          "word": "quantum computer",
+          "means": "a new kind of computer, still being built, that could solve some maths problems much faster"
+        },
+        {
+          "word": "theoretical",
+          "means": "shown on paper with maths, not done in real life"
+        }
+      ],
+      "think": "The secret codes you are writing in Python use maths with remainders. Every lock on the internet is made of maths too. Why would someone who is very good at maths be good at both making locks and testing them?",
+      "video": null,
+      "sources": [
+        "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc",
+        "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"
+      ]
+    },
     {
       "id": "news-20261123-bd-cirt-lookalike",
       "date": "2026-11-23",

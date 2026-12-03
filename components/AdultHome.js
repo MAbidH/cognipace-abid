@@ -46,7 +46,9 @@ export default async function AdultHome() {
               <h2 style={{ marginTop: 6 }}>{cur.module.title}</h2>
               {step && <p className="soft" style={{ marginTop: 4 }}>Next: <strong>{step.title}</strong> · step {cur.row.step_index + 1} of {cur.module.steps.length} · about 30 minutes</p>}
               {cur.module.read?.url && <p className="small"><a href={cur.module.read.url} target="_blank" rel="noopener noreferrer">{cur.module.read.title}</a> ↗</p>}
-              <a className="btn primary" href="/learn">Continue</a>
+              <a className="btn primary" href="/learn">Continue</a>{" "}
+              <TrackSwitch restart label="Restart this step" />
+              <p className="small soft" style={{ marginTop: 6 }}>Restart clears this step's chat only; the tutor starts the step again from its current instructions. Your progress stays.</p>
             </>
           ) : <h2 style={{ marginTop: 6 }}>Pick a module below to start.</h2>}
         </section>

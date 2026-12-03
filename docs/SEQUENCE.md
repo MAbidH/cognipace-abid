@@ -1,6 +1,8 @@
 > **28 Nov 2026 - FOCUS CHANGED (Abid).** Career path now: CRA1 -> IFC1 (then new career modules, written 4-6 weeks
 > ahead: e.g. bookkeeping/accounting basics, CRA internal-test prep, banking and advisory work). Everything below this
 > note (cyber phases, FIN with Python) is the OPTIONAL hobby track - switchable from the home page, never required.
+> **3 Dec 2026 - QS1 added** (quantum-safe cryptography migration, 14 steps): first on the hobby list; needs only the
+> Dell terminal and a browser. After it: PY1/LNX1 to script an inventory, then a QS2 outline (PKI, hybrid TLS configs).
 
 # The sequence - cognipace-abid (19 Nov 2026)
 

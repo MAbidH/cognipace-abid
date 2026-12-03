@@ -1,6 +1,8 @@
 > **28 Nov 2026 - FOCUS CHANGED (Abid).** Career path now: CRA1 -> IFC1 (then new career modules, written 4-6 weeks
 > ahead: e.g. bookkeeping/accounting basics, CRA internal-test prep, banking and advisory work). Everything below this
 > note (cyber phases, FIN with Python) is the OPTIONAL hobby track - switchable from the home page, never required.
+> **3 Dec 2026 - career path now CRA1 -> XL1 (Excel) -> OFF1 (Windows + Microsoft 365) -> IFC1**; drills at /drill
+> (TCCT) and /drill/entry (slip entry).
 > **3 Dec 2026 - QS1 added** (quantum-safe cryptography migration, 14 steps): first on the hobby list; needs only the
 > Dell terminal and a browser. After it: PY1/LNX1 to script an inventory, then a QS2 outline (PKI, hybrid TLS configs).
 

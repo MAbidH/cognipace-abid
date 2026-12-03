@@ -390,6 +390,533 @@
   "track": "career"
  },
  {
+  "id": "XL1",
+  "phase": "Finance",
+  "title": "Excel, properly: fast, clean and hard to break",
+  "hook": "Every office runs on spreadsheets, and most people only ever learn to type in cells. In twelve short steps you go from the keyboard grid to tables, XLOOKUP, pivot tables and a case tracker you build and audit yourself - the level that makes you the person a team leader asks.",
+  "read": {
+   "url": "https://www.office.com/",
+   "title": "Open: Excel for the web (free with a Microsoft account) - keep it open for every step"
+  },
+  "gift": {
+   "for": "your desk at CRA and every office job after it",
+   "what": "nothing to save - you keep the skill: you can clean a list, count and total by any condition, look anything up, check two lists against each other and summarise it all in one pivot table, without the mouse"
+  },
+  "taught": "moving and selecting in Excel by keyboard (Ctrl+arrows, Ctrl+Shift+arrows, Ctrl+Space, Shift+Space, Ctrl+Enter, Ctrl+D, F2, Ctrl+;); cleaning data (numbers stored as text, TRIM, VALUE, Text to Columns, Flash Fill Ctrl+E, Remove Duplicates); tables (Ctrl+T), structured references and the total row; relative, absolute and mixed references (F4), ROUND for money, IF/AND/OR and IFERROR; COUNTIFS, SUMIFS and AVERAGEIFS; XLOOKUP with if_not_found and why VLOOKUP breaks; dates (TODAY, NETWORKDAYS, EDATE, date arithmetic) and conditional formatting for overdue items; data validation drop-downs and comparing two lists to find what is missing or different; PivotTables (count, sum, group, filter, refresh); FILTER, SORT and UNIQUE and one clear chart; building and auditing a case tracker (show formulas, trace precedents); a timed speed check and what comes next (Power Query, the Microsoft Office Specialist exam)",
+  "steps": [
+   {
+    "id": "XL1-L1",
+    "kind": "lesson",
+    "title": "Quick win: the grid by keyboard",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Move and select without the mouse: Ctrl+arrow (jump to the edge of data), Ctrl+Shift+arrow (select to the edge), Ctrl+Space (column), Shift+Space (row), Ctrl+A, Ctrl+Home/End",
+     "Edit fast: F2 (edit a cell), Ctrl+Enter (fill the selection with one entry), Ctrl+D (copy down), Ctrl+; (today's date), Ctrl+Z"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: speed that looks like experience; because the mouse costs two seconds every time and a new hire who flies around a sheet is noticed in week one; for every step after this. ONE IDEA: data is a block - Ctrl+arrow jumps to the edge of the block, add Shift to select on the way. HE DOES: opens a new workbook (call it 'xl-practice', it is practice only), types 'Case' in A1, then 1001 and 1002 in A2:A3, selects both and drags the fill handle (or Home > Fill > Series) to 1030, then from A1: jumps to the last case, selects the whole block, selects column A, fills B2:B31 with 'open' in one stroke (select, type, Ctrl+Enter), puts today's date in C2 with Ctrl+;. He tells the tutor each key he used. EVIDENCE TO CLOSE: the eight moves done and named, no mouse (he says so honestly). Boundary Question: Ctrl+Down stops halfway down a column - why (there is a blank cell; Ctrl+arrow stops at gaps - which is also how you FIND gaps in a list).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L2",
+    "kind": "lesson",
+    "title": "Clean data in: the mess every list arrives with",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Spot and fix the four common messes: numbers stored as text (left-aligned, green triangle), extra spaces (TRIM), one column holding two things (Text to Columns or Flash Fill Ctrl+E), and duplicates (Remove Duplicates)",
+     "Explain why a total that looks right can be wrong when some 'numbers' are text"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: trusting what you count; because lists exported from other systems are dirty, and SUM silently skips text that looks like a number; for every count and total after this. ONE IDEA: clean first, calculate second. HE DOES: the tutor gives him 12 made-up rows to paste (names with extra spaces, 'Walsh, Peter' style names, amounts where some are text like ' 1250.00', two duplicate rows). He fixes each mess and checks: =SUM on the amounts before and after (the total changes when text becomes numbers), =TRIM to clean names, Ctrl+E Flash Fill to split last and first names, Remove Duplicates (Data tab) and how many it removed. He tells the tutor the before and after totals and the duplicates removed. EVIDENCE TO CLOSE: four messes fixed, the before/after totals and why they differ, duplicates count. Boundary Question: =SUM gives 18,400 but adding the numbers by hand gives 19,650 - first thing to check (some amounts are stored as text and SUM skipped them).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L3",
+    "kind": "lesson",
+    "title": "Tables: the habit that stops broken formulas",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Turn a range into a table (Ctrl+T), name it, add a total row, and filter and sort it",
+     "Write a formula with a structured reference (=[@Amount]*0.1, =SUM(Cases[Minutes])) and show that it fills itself down and grows with new rows"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: lists that look after themselves; because most spreadsheet errors come from formulas that do not reach the new rows, and a table fixes that by design; for trackers (L11) and pivots (L9). ONE IDEA: a table knows where it ends - add a row and every formula, filter and total includes it. HE DOES: builds 20 made-up cases (Case, Received date, Type: adjustment/missing slip/paper return, Status: open/done/referred, Minutes), Ctrl+T, names it Cases (Table Design > Table Name), turns on the total row (average minutes), adds a column 'Hours' =[@Minutes]/60, then types a 21st case below and watches everything extend. He tells the tutor what happened when he added the row. EVIDENCE TO CLOSE: the table named, total row on, a structured formula that auto-filled, the new row picked up automatically. Boundary Question: a colleague's SUM(E2:E21) stops counting new cases at row 22 - what is the one-step fix (make it a table and use =SUM(Cases[Minutes])).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L4",
+    "kind": "lesson",
+    "title": "Formulas that do not break: references, rounding and IF",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Use relative, absolute ($B$1) and mixed (B$1, $A2) references, switching with F4, and build a small grid that needs a mixed reference",
+     "Use ROUND for money (to cents), IF with AND/OR, and IFERROR, and explain why ROUND matters when amounts are multiplied by rates"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: correct numbers when formulas are copied; because a reference that moves when it should not is the commonest wrong total in any office, and an unrounded cent becomes a wrong amount on a notice; for every calculation. ONE IDEA: $ locks what follows it - $B$1 never moves, B$1 keeps the row, $A2 keeps the column. HE DOES: (1) a rate in B1 (say 0.15) and amounts in A3:A10; =ROUND(A3*$B$1,2) copied down; (2) a mini table with amounts down column A and three rates across row 1, filled from one formula =ROUND($A2*B$1,2) copied right and down; (3) =IF(AND(D3=\"open\",E3>30),\"check\",\"ok\") on his case table and wrap a division in IFERROR. He tells the tutor which reference each formula used and why. EVIDENCE TO CLOSE: the three pieces work, F4 used, the mixed-reference grid right from one formula, the ROUND reason in his words. Boundary Question: 0.1+0.2 shown to 20 decimals is not exactly 0.3 - why does money work use ROUND (computers store some decimals inexactly; rounding to cents at each money step keeps totals exact to the cent).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L5",
+    "kind": "lesson",
+    "title": "Counting and totalling by condition",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Write COUNTIFS, SUMIFS and AVERAGEIFS with one and with two conditions, including a date range and a 'not equal' condition",
+     "Build a small summary block (rows = types, columns = statuses) from one formula copied across"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: the questions a team leader actually asks - how many open adjustments, how many minutes on paper returns this week; for production counts and the tracker (L11). ONE IDEA: the -IFS functions take pairs: (range to check, what to match), and only count rows where every pair matches. HE DOES: on his Cases table: =COUNTIFS(Cases[Status],\"open\"); =COUNTIFS(Cases[Type],\"adjustment\",Cases[Status],\"open\"); =SUMIFS(Cases[Minutes],Cases[Type],\"paper return\"); a date window =COUNTIFS(Cases[Received],\">=\"&G1,Cases[Received],\"<=\"&G2); a 'not done' count with \"<>done\"; then a 3x3 summary (types down, statuses across) from one COUNTIFS with mixed references copied across - L4 pays off. He checks one cell by filtering by hand. EVIDENCE TO CLOSE: five formulas right, the 3x3 summary from one formula, one cell checked by filter. Boundary Question: COUNTIF(B:B,\"open\") returns 0 though he can see 'open' cases - two likely causes (extra spaces in the cells, or the range is the wrong column - L2 and a check of the range).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L6",
+    "kind": "lesson",
+    "title": "Lookups: XLOOKUP, and why VLOOKUP breaks",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Use XLOOKUP to pull a value from a second table by a key, with an if_not_found message, and explain exact match",
+     "Explain the two classic VLOOKUP failures (a column inserted breaks the column number; approximate match by default returns wrong rows) and write the INDEX/MATCH equivalent for older Excel"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: joining two lists by a shared number; because 'look up this case / this employer / this slip' is daily work, and a lookup that silently returns the wrong row is worse than one that fails; for checking lists (L8). ONE IDEA: XLOOKUP(what, where to look, what to bring back, if not found) - exact match by default. HE DOES: a second made-up table Staff (Case, Assigned to); in Cases adds =XLOOKUP([@Case],Staff[Case],Staff[Assigned to],\"not assigned\"); deletes one Staff row and sees 'not assigned'; then writes the same with =INDEX(Staff[Assigned to],MATCH([@Case],Staff[Case],0)) and says what the 0 means; finally shows a VLOOKUP with a hard-coded column number breaking when a column is inserted. EVIDENCE TO CLOSE: XLOOKUP with if_not_found working, INDEX/MATCH working, both VLOOKUP failure modes explained. Boundary Question: a lookup of employer numbers returns a result for a number that is not in the list - what happened (approximate match: VLOOKUP's last argument missing or TRUE - always exact match for IDs).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help (search: XLOOKUP function)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L7",
+    "kind": "lesson",
+    "title": "Quick win: dates, deadlines and overdue flags",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Calculate days open with =TODAY()-[@Received] and working days with NETWORKDAYS, and a deadline with date + days or EDATE",
+     "Highlight overdue rows with conditional formatting using a formula"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: dates are numbers - once that clicks, deadlines are easy; because processing has service standards and legal deadlines (CRA1-L9: the 90-day objection window), and a sheet that turns red by itself is a safety net; for the tracker (L11). ONE IDEA: Excel stores a date as a day count, so subtracting dates gives days. HE DOES: adds Days open =TODAY()-[@Received], Working days =NETWORKDAYS([@Received],TODAY()), Due =[@Received]+30 (a made-up 30-day standard), and a 90-day example =A2+90 with a note on EDATE for months; then Home > Conditional Formatting > New rule > formula =AND($E2<>\"done\",$H2<TODAY()) to colour overdue open rows. He tells the tutor how many are overdue and changes one date to watch it flip. EVIDENCE TO CLOSE: the four date columns right, the overdue rule working, the date-as-number idea in his words. Boundary Question: a date column sorts wrongly (April before January) - what is wrong (the dates are text, not real dates - L2 again).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L8",
+    "kind": "lesson",
+    "title": "Checking data: drop-downs, and comparing two lists",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Add data validation (a drop-down for Status, whole numbers only for Minutes) and explain how validation prevents errors at entry",
+     "Compare two lists to find what is missing from each and what differs, with COUNTIF or XLOOKUP plus a highlight rule"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: catching errors before they cost; because reconciling is the heart of processing - CRA matches the slips employers send against what the taxpayer reported (CRA1-L5) - and the same skill checks any two lists; for quality and for the tracker. ONE IDEA: prevent at entry (validation), then detect by comparison. HE DOES: (1) Data > Data Validation: Status list open,done,referred; Minutes whole number 1-480; tries to type 'opn' and sees it refused. (2) Two made-up lists of slips: 'Employer sent' (15 slip numbers with amounts) and 'Return shows' (14, one missing, one amount different, one extra). He finds the missing one with =IF(COUNTIF(Return[Slip],[@Slip])=0,\"missing\",\"\"), the extra one the other way, and the differing amount with =XLOOKUP(...)<>[@Amount]; highlights them. He tells the tutor the three problems found. EVIDENCE TO CLOSE: validation refuses bad input, the missing, extra and differing items all found by formula. Boundary Question: the lists match in count (15 and 15) - does that prove they agree (no - one missing and one extra cancel out; compare item by item, never by count).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L9",
+    "kind": "lesson",
+    "title": "PivotTables: the one-glance summary",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Build a PivotTable from the Cases table that counts cases by Type and Status, sums minutes, and groups received dates by week or month",
+     "Filter a pivot, change Sum to Count or Average, refresh after adding data, and explain why a pivot from a table picks up new rows"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: the summary that makes a team leader stop and look; because 'how many of what, by when' answered in ten seconds is worth more than an afternoon of formulas; for any report up the line. ONE IDEA: rows, columns, values, filters - drag fields, the pivot does the counting. HE DOES: Insert > PivotTable from the Cases table (new sheet): Type in rows, Status in columns, Count of Case in values; then add Sum of Minutes, change one to Average; add Received in rows and group by month (desktop: right-click > Group; web: add a Month helper column =TEXT([@Received],\"yyyy-mm\") if grouping is not offered); add three new cases to the table and Refresh. He tells the tutor three numbers he read off the pivot and checks one against his L5 COUNTIFS. EVIDENCE TO CLOSE: the pivot built, Sum/Count/Average switched, dates grouped, refresh picks up new rows, one number matched to COUNTIFS. Boundary Question: the pivot shows old numbers after he added rows - why (pivots do not update by themselves; Refresh - and the source must be a table, or the new rows are outside the range).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L10",
+    "kind": "lesson",
+    "title": "FILTER, SORT, UNIQUE, and one honest chart",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Use the dynamic array functions =UNIQUE(), =SORT() and =FILTER() to make lists that update themselves, and explain the spill range",
+     "Make one chart (cases received per week, a column chart) with a title that states the finding, not the topic"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: live lists and clear pictures; because a list of open cases that rebuilds itself beats copying and pasting every morning, and one plain chart beats a dashboard nobody reads; for reports. ONE IDEA: one formula can return many cells (it spills). HE DOES: =UNIQUE(Cases[Type]); =SORT(UNIQUE(Cases[Assigned to])); =FILTER(Cases,Cases[Status]=\"open\",\"none open\"); =SORT(FILTER(...),3) by received date; then a column chart of cases per month from his pivot or a small COUNTIFS block, with a title like 'Paper returns doubled in March' (a finding) instead of 'Cases by month' (a topic). He tells the tutor his chart title and what #SPILL! means if it appears. EVIDENCE TO CLOSE: the three functions working, one chart with a finding as its title, #SPILL! explained. Boundary Question: a chart's y-axis starts at 95 instead of 0 and a small change looks huge - is that honest for counts (no; for counts and amounts start the axis at zero).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L11",
+    "kind": "lesson",
+    "title": "Your hands: build and audit a case tracker",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Build, from an empty sheet in about 25 minutes, a tracker for 40 made-up cases: a named table, validation on Status and Type, days open, an overdue flag with colour, an assigned-to lookup, a summary block (COUNTIFS) and a pivot",
+     "Audit it: show formulas (Ctrl+`), trace precedents, test it by breaking one input on purpose, and fix what the audit finds"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: putting L1-L10 together once, from nothing; because building a whole thing is what turns separate tricks into a skill he can show; for his desk and for interviews ('I built a case tracker with validation, lookups and a pivot'). ONE IDEA: build - then try to break it - then fix. HE DOES: builds the tracker on made-up data only, keyboard first; then audits: Ctrl+` (show formulas; on the web: Formulas > Show Formulas), Formulas > Trace Precedents on one summary cell (desktop; on the web he clicks into the formula and reads the colour-coded ranges), types a wrong status 'Done ' with a space (validation should stop it), deletes a lookup row (if_not_found should show). He tells the tutor what each test showed and one thing he fixed. The workbook stays his practice - nothing to hand in. EVIDENCE TO CLOSE: the tracker's parts listed and working, three audit tests done with results, one fix. Boundary Question: his summary says 12 open but a filter shows 13 - how does he find the cause fast (filter the 13, look for the odd one out - a trailing space or a typo in Status - and tighten validation).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/excel",
+      "label": "Microsoft - Excel help and training (search any function here)"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-L12",
+    "kind": "lesson",
+    "title": "Speed check, and what comes next",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Repeat L1 and L5 against the clock and compare with his first time",
+     "Name the next layer and choose one: Power Query (desktop: clean and combine imports without formulas), the free Microsoft Learn Excel paths, and the Microsoft Office Specialist Excel exam (MO-200, costs money - his decision)"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop in Excel for the web or desktop Excel; short, direct steps; answers in chat. MADE-UP DATA ONLY - never real taxpayer data or a CRA work file. If he is in Excel for the web and a feature is desktop-only, say so and give the web way. WHAT/WHY/WHAT FOR: proof of progress and a next step; because a timed redo shows him how far he came in a way no lesson can; for keeping the skill alive at work. ONE IDEA: speed comes from repetition of the same ten moves, not from knowing more functions. HE DOES: the tutor sets a timed task (5 minutes): make a table from 20 pasted rows, a COUNTIFS by type and status, an XLOOKUP, an overdue flag; he reports his time and errors. Then he picks one next step with a reason. Money rule: the MO-200 exam and Microsoft 365 subscriptions cost money - Excel for the web is free; he never types a card number because of this step. EVIDENCE TO CLOSE: the timed task done with time and errors reported, one next step chosen. Boundary Question: at work someone asks him to fix 'their macro' in a CRA workbook - what does he do (macros on work systems follow CRA's rules; he does not change or run code he does not own - he asks the owner or his team leader).",
+    "links": [
+     {
+      "url": "https://learn.microsoft.com/en-us/training/browse/",
+      "label": "Microsoft Learn - free training catalog (filter by Excel)"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+      "label": "Microsoft - Excel keyboard shortcuts (web and desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "XL1-C",
+    "kind": "check",
+    "title": "Excel checkpoint",
+    "skills": [
+     "keyboard-navigation-and-selection",
+     "ctrl-enter-and-fill",
+     "numbers-stored-as-text",
+     "trim-and-flash-fill",
+     "remove-duplicates",
+     "tables-and-structured-references",
+     "absolute-and-mixed-references",
+     "round-for-money",
+     "if-and-iferror",
+     "countifs-sumifs",
+     "date-arithmetic-and-networkdays",
+     "conditional-formatting-by-formula",
+     "data-validation",
+     "comparing-two-lists",
+     "xlookup-exact-and-if-not-found",
+     "vlookup-failure-modes",
+     "pivot-tables-and-refresh",
+     "filter-sort-unique-spill",
+     "chart-title-states-finding",
+     "auditing-a-sheet"
+    ],
+    "count": 15
+   },
+   {
+    "id": "XL1-T",
+    "kind": "teach",
+    "title": "Teach it back",
+    "prompt": "In the chat, teach a new co-worker how to keep a case tracker in Excel that does not lie: why to clean data first (text-numbers, spaces, duplicates), why to use a table, how $ references work, how COUNTIFS and SUMIFS answer a team leader's questions, how XLOOKUP joins two lists and why VLOOKUP is risky, how to flag overdue cases, how to compare two lists item by item, how a pivot table summarises it all, and how to audit the sheet before trusting it. 12-16 sentences, exact function names and one example formula for each idea. Made-up data only."
+   }
+  ],
+  "track": "career"
+ },
+ {
+  "id": "OFF1",
+  "phase": "Finance",
+  "title": "Windows and Microsoft 365, fast: the office toolkit, and automation done safely",
+  "hook": "The fastest clerk in the room is rarely the one who knows the most - it is the one who never reaches for the mouse, keeps a clean inbox, writes a short clear email and knows where every file is. Nine short steps on the tools on every government desk, then the automation skill offices want - learned at home, used at work only the approved way.",
+  "read": {
+   "url": "https://www.office.com/",
+   "title": "Open: Microsoft 365 on the web (free with a Microsoft account) - Outlook, Word, Excel, Teams"
+  },
+  "gift": {
+   "for": "every office day from 14 December",
+   "what": "nothing to save - you keep the habits: a Windows desk you drive by keyboard, an inbox that sorts itself, Teams used the right way, a tidy Word memo, and the know-how to automate safely"
+  },
+  "taught": "Windows by keyboard (Win+L, Alt+Tab, Win+arrows, Win+Shift+arrows across monitors, Win+Ctrl+D virtual desktops, Win+V clipboard history, Win+E and Explorer search); text-editing shortcuts and touch typing for case notes; Outlook rules, Quick Steps, categories, flags to To Do, search operators, templates, signatures, out-of-office, the scheduling assistant and short emails whose subject says the ask; Teams chat versus channels, @mentions, files in channels instead of attachments, meetings and status, email versus Teams; Word styles, headings, track changes, comments, find and replace and a one-page memo; reading scanned PDFs fast; screenshots and the confidentiality rule; Power Automate for desktop at home (record, variables, loops over files, Excel actions) on made-up files; the work rule for automation and how to propose an automation idea to a team leader",
+  "steps": [
+   {
+    "id": "OFF1-L1",
+    "kind": "lesson",
+    "title": "Quick win: the Windows desk by keyboard",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Drive Windows without the mouse: Win+L (lock - every time you stand up), Alt+Tab, Win+Left/Right (snap side by side), Win+Shift+Left/Right (move a window to the other monitor), Win+Ctrl+D and Win+Ctrl+Left/Right (virtual desktops), Win+E and search in File Explorer",
+     "Use clipboard history (Win+V) at home and say why it may be turned off at work"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: the desk habits a trainer notices first; because processing means two windows at once (the case and the system), often on two screens, and locking the screen is a confidentiality rule, not a courtesy; for every day at work. ONE IDEA: one hand on the keyboard shortcuts, eyes on the work. HE DOES: on his Windows laptop, 10 minutes: opens a PDF and Excel, snaps them side by side, switches with Alt+Tab, makes a second virtual desktop and moves between them, finds a file by Explorer search, copies three things and pastes the second one with Win+V, locks the screen with Win+L and back. If he has a second monitor he moves windows across with Win+Shift+arrow. He lists the shortcuts to the tutor from memory. EVIDENCE TO CLOSE: the shortcuts listed and done, the lock habit stated, why clipboard history might be disabled at work (it keeps copies of what you copied - including information that should not linger). Boundary Question: he steps away for 'just ten seconds' to grab a printout - lock or not (lock: Win+L takes one second; an unlocked screen with taxpayer information is a breach no matter how short).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+      "label": "Microsoft - Windows keyboard shortcuts"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L2",
+    "kind": "lesson",
+    "title": "Typing for case notes: touch typing and text shortcuts",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Run a baseline touch-typing test (words per minute and accuracy) with eyes up, and set a weekly target (towards 40 wpm at 97%+)",
+     "Edit text fast: Ctrl+Left/Right (word by word), Ctrl+Backspace (delete a word), Home/End, Shift+arrows and Ctrl+Shift+arrows to select, Ctrl+Z/Y"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: notes and emails at the speed of thought; because every case ends with a short note (CRA1-L10's four parts) and hunting for keys doubles the time; for every case and email. ONE IDEA: accuracy first, speed follows - eyes on the screen, not the keys. HE DOES: a 2-minute baseline on keybr (or any free test), tells the tutor wpm and accuracy and a target; then in Word or Notepad types one four-part case note for a made-up case and edits it ONLY with the shortcuts: deletes a wrong word with Ctrl+Backspace, jumps words with Ctrl+arrows, selects a phrase with Ctrl+Shift+arrows and retypes it. EVIDENCE TO CLOSE: baseline and target, the note written and edited by shortcuts, which shortcut saved the most time. Boundary Question: 70 wpm with 90% accuracy or 40 wpm with 99% - which writes better case notes (the second - every typo in a note is re-read, questioned or corrected by someone else).",
+    "links": [
+     {
+      "url": "https://www.keybr.com/",
+      "label": "keybr - free touch-typing practice"
+     },
+     {
+      "url": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+      "label": "Microsoft - Windows keyboard shortcuts"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L3",
+    "kind": "lesson",
+    "title": "Outlook I: an inbox that sorts itself",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Create two rules (move mail from a sender or with a subject word to a folder), one Quick Step (file and mark read in one click) and categories, and turn a flag into a task in To Do",
+     "Find any email in seconds with search operators: from:, subject:, hasattachments:yes, received:this week"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: never losing the one email that matters; because team announcements, procedure updates and training invitations arrive in the same inbox, and a sorted inbox means nothing is missed; for every day at work (rules inside Outlook are built-in features - at work he follows the team's practice). ONE IDEA: let rules do the sorting so his eyes only see what needs action. HE DOES: in Outlook on the web with his personal account: makes folders 'Training' and 'Updates', a rule that moves anything with 'training' in the subject to Training, a rule by sender, a Quick Step 'Done' (mark read + move to Archive), colours two categories, flags an email and finds it in Microsoft To Do; sends himself three test emails to watch the rules fire; then finds one with subject: and from: searches. EVIDENCE TO CLOSE: two rules firing on test emails, a Quick Step used, a flag seen in To Do, two searches that found the target. Boundary Question: a rule auto-forwards all mail with 'tax' in it to his personal Gmail 'to read at home' - what is wrong (forwarding work mail outside CRA is a confidentiality breach; work mail stays in work systems - full stop).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/outlook",
+      "label": "Microsoft - Outlook help (search: rules, Quick Steps, templates)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L4",
+    "kind": "lesson",
+    "title": "Outlook II: short emails, templates and the calendar",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Write a work email whose subject says the ask, with the ask in the first line and under 80 words, and save a reusable template and a signature",
+     "Use the calendar: accept with a note, propose a new time, use the scheduling assistant, set an out-of-office"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: being easy to work with; because team leaders read dozens of emails a day and remember the people whose emails are short and clear; for every message at work. ONE IDEA: subject = the ask ('Question: is a missing T2202 referred or held?'), line one = the ask again, then the facts, then the next step. No taxpayer details in a subject line ever. HE DOES: writes in the chat a made-up email to his team leader asking how to handle a case type (no taxpayer details), the tutor edits it to under 80 words; then in Outlook on the web he saves it as a template (My Templates), sets a plain signature (name, title, team - no quotes, no images), creates a meeting with himself, proposes a new time, and turns on an out-of-office message for a test. EVIDENCE TO CLOSE: the email in the right shape and length, a template and signature saved, the calendar actions done. Boundary Question: he needs an answer today and the email has had no reply for two hours - what next (a short Teams message or a quick word in person; an email is not urgent by default).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/outlook",
+      "label": "Microsoft - Outlook help (search: rules, Quick Steps, templates)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L5",
+    "kind": "lesson",
+    "title": "Teams: chat, channels, files and meetings",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Say when to use a chat, a channel post, an email or a call, and use @mentions, replies in threads, and status",
+     "Share a file in a channel so people edit one copy (no attachments), join and run a short meeting (mute, raise hand, share one window, not the whole screen)"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: the team's main nervous system; because most offices now run questions, updates and meetings through Teams, and using it well (and carefully) shows judgment; for daily work. ONE IDEA: a channel is the team's shared room (posts stay findable), a chat is a hallway conversation, email is for formal or outside messages, a call is for anything that needs back-and-forth. Files live in the channel - everyone edits one copy. What information may go into Teams at work is set by CRA policy and his team leader - he follows it exactly. HE DOES: with free Teams on his personal account (or the tutor walks him through it if he cannot sign in): starts a chat with himself or a friend, sends a message with an @mention, replies in a thread, sets status to 'Be right back', shares a made-up Excel file and opens it in Teams, starts a meeting, shares ONE window (not the whole screen) and stops. He tells the tutor which tool he would use for four situations the tutor gives him. EVIDENCE TO CLOSE: the actions done, the four situations matched to chat/channel/email/call with a reason, why share one window instead of the screen (other windows, notifications and taxpayer data stay private). Boundary Question: a colleague asks in a group chat for a taxpayer's details 'quickly' - what does he do (only through the approved system and only if their work needs it - need-to-know, CRA1-L2 - never pasted into chat because someone asked).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/teams",
+      "label": "Microsoft - Teams help"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L6",
+    "kind": "lesson",
+    "title": "Word: styles, track changes and a one-page memo",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Format with styles (Heading 1, Heading 2, Normal) instead of manual bold and sizes, and use the navigation pane",
+     "Use track changes and comments to review someone's document, and find and replace with match case"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: documents that look professional in minutes; because procedures, memos and templates are Word documents, and reviewing with track changes is how offices edit together; for the occasional memo and for reading procedures fast. ONE IDEA: styles carry the structure - change one style and the whole document follows. HE DOES: in Word for the web, writes a one-page memo (made-up topic: 'Proposed checklist for missing-slip cases'): title, three Heading 1 sections, a short numbered list, all with styles; opens the navigation pane; turns on track changes, makes three edits and one comment, then accepts two and rejects one; uses find and replace with match case to change one term everywhere. EVIDENCE TO CLOSE: memo built with styles, track changes and comment cycle done, a match-case replace. Boundary Question: he receives a procedure with tracked changes still showing - which version is official (neither until the changes are accepted by the owner; he asks, he does not accept them himself).",
+    "links": [
+     {
+      "url": "https://support.microsoft.com/en-us/word",
+      "label": "Microsoft - Word help"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L7",
+    "kind": "lesson",
+    "title": "Quick win: reading scanned documents fast, and the screenshot rule",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Read a multi-page PDF fast: zoom (Ctrl+plus/minus, fit width), rotate a sideways page, jump to a page, search text (Ctrl+F) and know when search fails (a scan is a picture unless it was OCR'd)",
+     "State the screenshot rule: Snipping Tool (Win+Shift+S) is for his own material - never for taxpayer information outside approved work systems"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: paper returns and supporting documents often arrive as scans; because finding the right line on page 7 of a crooked scan quickly is real daily speed; for processing. ONE IDEA: a scan is an image - if Ctrl+F finds nothing, read with your eyes, page by page, zoomed to width. HE DOES: opens a free public PDF (the CRA T1 General guide or any CRA form PDF) in Edge: fits to width, jumps to a page, searches a line number (e.g. 30000), rotates a page, and tries Ctrl+F on a scanned page if he has one (or the tutor explains). He takes one screenshot of his own practice Excel with Win+Shift+S and pastes it into Word. EVIDENCE TO CLOSE: the PDF moves done, why search can fail on scans, the screenshot rule stated. Boundary Question: a hard case would be easier to ask a friend about if he took a photo of the screen with his phone - may he (never: photographing taxpayer information is a serious breach; he asks his team leader inside work).",
+    "links": [
+     {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html",
+      "label": "CRA - T1 package (public PDFs to practise reading)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L8",
+    "kind": "lesson",
+    "title": "Automation at home I: Power Automate for desktop",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "Install Power Automate for desktop on his own Windows laptop (sign in with his personal Microsoft account), and build a flow that renames and moves made-up files in a practice folder",
+     "Explain the parts of a flow: trigger or start, actions, variables, a loop over files, and a condition"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: the automation skill, safely; because offices value people who can see a repetitive task and turn it into a reliable process - and learning it at home on made-up files is the safe way; for his career (business analyst, process improvement) and for spotting good ideas at work. AT HOME ONLY, on made-up files in a practice folder - never on a work computer, never on real taxpayer data. Money rule: the free sign-in with a personal Microsoft account is enough; he never types a card number and stops if a page asks for payment. ONE IDEA: a flow is a recipe - get the list of files, for each file do the same steps, stop when done. HE DOES: makes a folder 'pad-practice' with 10 empty text files named like 'case 1.txt'; installs Power Automate (Microsoft Store or Microsoft's download page); builds a flow: Get files in folder -> For each -> Rename file to 'CASE-0001.txt' style using a counter variable -> Move to a 'done' subfolder; runs it, checks the result, runs it again and explains what happens (and why flows need a check so they do not repeat work). He describes the flow to the tutor step by step. EVIDENCE TO CLOSE: the flow ran on made-up files, each part named (start, actions, variable, loop, condition), the 'run twice' problem explained. Boundary Question: the flow renames 10 files in one second - why is a flow that is slightly wrong more dangerous than a person who is slightly wrong (it repeats the same mistake on every item, instantly - test on copies first).",
+    "links": [
+     {
+      "url": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction",
+      "label": "Microsoft Learn - Introduction to desktop flows (Power Automate for desktop)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-L9",
+    "kind": "lesson",
+    "title": "Automation II: Excel actions, and the right way to bring an idea to work",
+    "time_box": 30,
+    "max_turns": 30,
+    "objectives": [
+     "At home, extend a flow to read a made-up Excel list (open workbook, read a range, loop over rows) and write a result back, then add a check that stops the flow on bad data",
+     "Write a one-paragraph automation proposal for a team leader: the task, how often, minutes saved, risks, who must approve - and state the work rule"
+    ],
+    "tutor_brief": "He is Abid: BBA, starting as a CRA tax-centre processing clerk on 14 Dec 2026; practises on his Windows laptop with a free personal Microsoft account; short, direct steps; answers in chat. At work his tools are whatever CRA provides: never suggest installing software, add-ins, extensions or macros on a work computer, and never putting work information into personal apps or AI tools. Features shown here exist in the consumer versions; at work some may be turned off - he follows what his team does. WHAT/WHY/WHAT FOR: from a trick to a proposal; because at work the valuable move is not building automations yourself - it is spotting a repetitive task, measuring it, and bringing a clear idea to the people who can approve it; for being noticed the right way. AT HOME ONLY for the flow. ONE IDEA: proposal = problem, size (how many times x how long), idea, risk, approval. THE WORK RULE (said plainly): on CRA computers he installs nothing and runs no flows, macros or scripts of his own; processing follows written procedure; automation ideas go to his team leader, who knows who approves them. HE DOES: (1) builds a home flow: open a made-up Excel list of 10 cases, for each row write 'checked' in column D if the amount in column C is a number, and stop with a message if a row is blank; (2) writes in chat a 5-sentence proposal for a made-up repetitive task (e.g. 'every morning I copy the same three counts from one report into a team sheet: 15 minutes a day, 60 hours a year'), with risks and who approves. EVIDENCE TO CLOSE: the Excel flow runs and stops on bad data, the proposal has the five parts, the work rule said back. Boundary Question: his proposal is approved in principle and someone says 'just run your home flow on your work PC, it's faster' - what does he answer (no: it must go through the approved tools and process - he offers to explain the steps to whoever builds it).",
+    "links": [
+     {
+      "url": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction",
+      "label": "Microsoft Learn - Introduction to desktop flows (Power Automate for desktop)"
+     },
+     {
+      "url": "https://learn.microsoft.com/en-us/training/browse/",
+      "label": "Microsoft Learn - free training catalog (filter by Power Automate)"
+     }
+    ],
+    "media": []
+   },
+   {
+    "id": "OFF1-C",
+    "kind": "check",
+    "title": "Office toolkit checkpoint",
+    "skills": [
+     "windows-shortcuts-and-lock",
+     "two-window-two-monitor-work",
+     "touch-typing-and-text-shortcuts",
+     "outlook-rules-quick-steps",
+     "outlook-search-operators",
+     "short-email-subject-is-the-ask",
+     "calendar-and-out-of-office",
+     "teams-chat-channel-email-call",
+     "share-one-window-not-screen",
+     "word-styles-and-track-changes",
+     "reading-scanned-pdfs",
+     "screenshot-and-photo-rule",
+     "no-forwarding-work-mail",
+     "power-automate-flow-parts",
+     "automation-repeats-mistakes",
+     "automation-proposal-and-work-rule"
+    ],
+    "count": 12
+   },
+   {
+    "id": "OFF1-T",
+    "kind": "teach",
+    "title": "Teach it back",
+    "prompt": "In the chat, brief a friend starting an office job next week: the five Windows shortcuts that matter most and why the screen gets locked every time; how to keep Outlook sorted with rules, Quick Steps and flags; how to write a short email whose subject is the ask; when to use Teams chat, a channel, email or a call, and why you share one window, not the whole screen; why Word styles and track changes matter; the rules about screenshots, photos and forwarding work mail; and how to bring an automation idea to a team leader instead of building it yourself at work. 12-16 sentences, plain English."
+   }
+  ],
+  "track": "career"
+ },
+ {
   "id": "IFC1",
   "phase": "Finance",
   "title": "Investment Funds in Canada (IFC): the whole exam, chapter by chapter",

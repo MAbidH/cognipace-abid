@@ -54,9 +54,9 @@ export default async function AdultHome() {
         </section>
 
         <section className="card rise" style={{ marginTop: 16 }}>
-          <div className="eyebrow">practice · tax centre clerical test</div>
-          <p className="small soft" style={{ margin: "4px 0 8px" }}>Six timed subtests, the real limits, fresh questions every run. A full test is 60 minutes; a sprint is 3.</p>
-          <a className="btn" href="/drill">Open the TCCT drill</a>
+          <div className="eyebrow">practice · speed and accuracy</div>
+          <p className="small soft" style={{ margin: "4px 0 8px" }}>The Tax Centre Clerical Test (six timed subtests, fresh questions every run) and slip entry (type made-up T4 boxes, measured in KPH and accuracy).</p>
+          <a className="btn" href="/drill">TCCT drill</a>{" "}<a className="btn" href="/drill/entry">Slip-entry drill</a>
         </section>
 
         <section className="card rise" style={{ marginTop: 16 }}>

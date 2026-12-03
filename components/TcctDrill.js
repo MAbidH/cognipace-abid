@@ -147,7 +147,8 @@ export default function TcctDrill() {
         <div className="eyebrow">practice · tax centre clerical test, version C2</div>
         <h2 style={{ marginTop: 6 }}>TCCT drill</h2>
         <p className="soft">Six subtests, {TOTAL_QUESTIONS} questions, 60 minutes, the real limits. Fresh questions every run. Keys <kbd>1</kbd>–<kbd>5</kbd> answer and move on; <kbd>Backspace</kbd> goes back. No penalty for wrong answers - never leave one blank.</p>
-        <button className="btn primary" onClick={fullTest}>Full test (60 min)</button>
+        <button className="btn primary" onClick={fullTest}>Full test (60 min)</button>{" "}
+        <a className="btn" href="/drill/entry">Slip-entry drill</a>
       </section>
       <section className="card rise" style={{ marginTop: 16 }}>
         <div className="eyebrow">one subtest at a time</div>
@@ -169,7 +170,8 @@ export default function TcctDrill() {
           <table className="small" style={{ width: "100%", borderSpacing: "0 4px", marginTop: 6 }}><tbody>
             {history.slice(0, 12).map((h, k) => (
               <tr key={k}><td className="soft">{h.at}</td><td>{h.mode}</td>
-                <td className="mono">{(h.results || []).map((r) => `S${r.sub} ${r.correct}/${r.total}`).join(" · ")}</td></tr>
+                <td className="mono">{h.entry ? `${Math.round((h.entry.keystrokes / h.entry.seconds) * 3600).toLocaleString("en-CA")} KPH · ${Math.round((h.entry.correct / h.entry.fields) * 1000) / 10}% · ${h.entry.slips} slips`
+                  : (h.results || []).map((r) => `S${r.sub} ${r.correct}/${r.total}`).join(" · ")}</td></tr>
             ))}
           </tbody></table>
         </section>

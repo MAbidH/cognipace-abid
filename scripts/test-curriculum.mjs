@@ -2,6 +2,7 @@
 // broken edit can never reach her: unique ids, step ids prefixed by their module, known kinds, a brief on every lesson
 // and code step, a valid checkpoint, a prompt on every teach-back, links only to https:// or /api/, a gift on every
 // module from CS1B on, and the install-week keys (time_box, machine) only with valid values. push.ps1 runs it.
+import { LABS } from "../lib/labs.js";
 import fs from "fs";
 const mods = JSON.parse(fs.readFileSync(new URL("../curriculum/modules.json", import.meta.url)));
 const machine = JSON.parse(fs.readFileSync(new URL("../curriculum/machine.json", import.meta.url)));
@@ -27,6 +28,7 @@ for (const m of mods) {
     if (s.kind === "teach" && !s.prompt) probs.push(`${s.id}: teach without prompt`);
     for (const l of s.links || []) if (!/^(https:\/\/|\/api\/)/.test(l.url || "") || !l.label) probs.push(`${s.id}: bad link ${JSON.stringify(l)}`);
     if (s.time_box != null && !(Number(s.time_box) >= 20 && Number(s.time_box) <= 120)) probs.push(`${s.id}: time_box ${s.time_box} out of range 20-120`);
+    if (s.lab != null && !LABS[s.lab]) probs.push(`${s.id}: lab '${s.lab}' is not in lib/labs.js`);
     if (s.machine != null && !machine[s.machine]?.has) probs.push(`${s.id}: machine '${s.machine}' is not a block in machine.json`);
     if (s.max_turns != null && !(Number(s.max_turns) >= 0)) probs.push(`${s.id}: bad max_turns`);
   }

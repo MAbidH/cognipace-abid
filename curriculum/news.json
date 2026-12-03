@@ -1,7 +1,239 @@
 {
   "_note": "THIS WEEK IN THE CYBER WORLD (Abid, 3 Nov 2026: 'she needs to know what's going on in the world, specially in cyberworld, with pictures and videos'). Real stories, every fact checked against two reputable sources (kept in sources, shown to her as 'where this comes from'). B1 English. Builder-defender: how the door was opened in one sentence, never a recipe; every story ends on the defence. Pictures are our own drawings (pic keys from components/Art.js WonderArt), never press photos. Videos: YouTube ids verified with oEmbed; shown as youtube-nocookie embeds. Refresh every week or two (newest first); keep about 10.",
-  "made": "2026-11-03",
+  "made": "2026-11-29",
   "items": [
+    {
+      "id": "news-20261123-bd-cirt-lookalike",
+      "date": "2026-11-23",
+      "title": "Bangladesh's cyber team warns: fake government websites used to trick officials",
+      "pic": "shield",
+      "what": "On 23 November, Bangladesh's national cyber team (BGD e-GOV CIRT) published a warning. A hacking group that security people call SideWinder sent carefully made emails to chosen people between 2 and 12 November. The targets include government and military-related organisations in South Asia. Bangladesh Bank put the same warning on its own list of security alerts for banks.",
+      "how": "The emails point to web addresses that look almost the same as real government ones, and to a document that quietly pulls in a second, harmful file when it is opened.",
+      "defence": "Read the address letter by letter before you trust a page: one wrong letter means a different owner. Do not open a document you did not expect, even if the email looks official. Organisations block the fake addresses as soon as a warning like this one names them. You will practise spotting lookalike addresses soon, in your 'Lock your doors' module.",
+      "words": [
+        {
+          "word": "spear-phishing",
+          "means": "a fake message written for one chosen person, not for everyone"
+        },
+        {
+          "word": "lookalike domain",
+          "means": "a web address made to look like a real one"
+        },
+        {
+          "word": "advisory",
+          "means": "an official warning that says what to watch for and what to do"
+        }
+      ],
+      "think": "gov.bd and g0v.bd look almost the same. What habit would stop you from being fooled, every single time?",
+      "video": null,
+      "sources": [
+        "https://www.cirt.gov.bd/",
+        "https://www.bb.org.bd/en/index.php/about/secalrt"
+      ]
+    },
+    {
+      "id": "news-20261119-tfl-oyster",
+      "date": "2026-11-19",
+      "title": "London transport: details of about 265,000 travel-card holders may be exposed",
+      "pic": "wave",
+      "what": "Transport for London (TfL) runs London's trains and buses. On 16 November, customers who already had an Oyster photocard account started getting emails asking them to create one. The emails came from TfL's own mail system. TfL took the photocard website offline and said about 265,000 customers may have had their account details exposed. Many of these cards belong to children and students. People can still travel with their cards.",
+      "how": "TfL has not said how the attackers got in. The first sign was the strange emails that customers reported.",
+      "defence": "TfL shut the website quickly, told customers, and asked them to change passwords and security answers. For you: if a real company sends you an email you did not expect, do not click it. Open the website yourself and check there. And use a different password on every site, so one leak cannot open your other accounts.",
+      "words": [
+        {
+          "word": "data breach",
+          "means": "when private information gets out to people who should not have it"
+        },
+        {
+          "word": "offline",
+          "means": "switched off from the internet"
+        },
+        {
+          "word": "security answer",
+          "means": "a secret answer to a question like 'your first school', used to prove it is you"
+        }
+      ],
+      "think": "Customers noticed the strange emails and told TfL. Why are ordinary users sometimes the first alarm?",
+      "video": null,
+      "sources": [
+        "https://www.itv.com/news/london/2026-11-19/265000-tfl-oyster-photocard-customers-may-have-had-account-details-compromised",
+        "https://www.bleepingcomputer.com/news/security/transport-for-london-breach-exposes-265-000-oyster-card-users-data/"
+      ]
+    },
+    {
+      "id": "news-20261119-ukraine-fake-it-support",
+      "date": "2026-11-19",
+      "title": "Police arrest a gang that pretended to be IT support and took $40.5 million",
+      "pic": "lock",
+      "what": "Police in Ukraine, working with the FBI for more than two years, arrested four key members of a ransomware gang. The police say at least 28 companies paid the gang more than $40.5 million in total.",
+      "how": "Gang members phoned workers and pretended to be the company's own IT support staff. A worker who believed them let them into the company network.",
+      "defence": "Real IT support does not need your password, and does not mind if you hang up and call back on the number you already know. Companies train staff to do exactly that. The door here was a person, not a computer - you will meet this trick again in your scams module.",
+      "words": [
+        {
+          "word": "ransomware",
+          "means": "software that locks a victim's files until money is paid"
+        },
+        {
+          "word": "social engineering",
+          "means": "tricking a person instead of breaking a machine"
+        },
+        {
+          "word": "extort",
+          "means": "to get money by threats"
+        }
+      ],
+      "think": "Someone phones and says 'I am from IT, I need to fix your laptop now.' What two things could you do to check?",
+      "video": null,
+      "sources": [
+        "https://www.helpnetsecurity.com/2026/11/19/ukraine-ransomware-gang-arrests-fake-it-support-calls/",
+        "https://censor.net/en/news/4034335/a-group-of-hackers-who-swindled-over-40-million-has-been-exposed"
+      ]
+    },
+    {
+      "id": "news-20261116-gta6-hacker-guilty",
+      "date": "2026-11-16",
+      "title": "The young hacker who leaked GTA 6 pleads guilty in a London court",
+      "pic": "logic",
+      "what": "In 2022 a teenager from England broke into Rockstar Games and put 90 videos of the unfinished game GTA 6 online. On 16 November 2026 Arion Kurtaj, now 21, pleaded guilty in a London court to hacking Rockstar and also Uber, Revolut and the phone company BT/EE. Rockstar says the break-in cost it about $5 million. He was due to be sentenced on 23 November. The game came out on 19 November.",
+      "how": "He was part of a group called Lapsus$. Prosecutors say he carried on even while he was on bail and staying in a hotel, using simple equipment there.",
+      "defence": "Skill without permission is a crime, and it follows a person for years. The same skill with permission is a job: companies pay people to find holes and report them. That is the path you are on - you test only your own machines and places that invite it, like picoCTF.",
+      "words": [
+        {
+          "word": "plead guilty",
+          "means": "to tell the court 'yes, I did it'"
+        },
+        {
+          "word": "bail",
+          "means": "being let out before a trial, with rules to follow"
+        },
+        {
+          "word": "permission",
+          "means": "being allowed by the owner"
+        }
+      ],
+      "think": "He had real talent. What could he have done with it at 17 that would have built a career?",
+      "video": null,
+      "sources": [
+        "https://www.ibtimes.co.uk/gta-6-hacker-arion-kurtaj-pleads-guilty-rockstar-breach-1832693",
+        "https://www.tweaktown.com/news/114727/gta-6-hacker-pleads-guilty-to-all-charges-sentencing-set-days-after-launch/index.html"
+      ]
+    },
+    {
+      "id": "news-20261112-operation-tornado",
+      "date": "2026-11-12",
+      "title": "Police in 14 countries arrest 354 people who traded on hidden 'dark web' markets",
+      "pic": "globe",
+      "what": "Europol, the police body of the European Union, announced Operation TorNado. From May 2025 to October 2026, police in 14 countries found and arrested 354 sellers and buyers from five hidden online markets for illegal goods. They also took more than $234 million in cash and cryptocurrency. The five markets were already closed; this operation went after the people who had used them.",
+      "how": "The markets sat on the dark web, a part of the internet that needs special software and hides who is who. The users believed nobody could find them.",
+      "defence": "Hidden is not the same as invisible. Police kept the records from the closed markets, followed the money, and shared what they found between countries. Nothing done online disappears completely - good to remember for everything you post, too.",
+      "words": [
+        {
+          "word": "dark web",
+          "means": "a hidden part of the internet that normal search engines do not show"
+        },
+        {
+          "word": "vendor",
+          "means": "a seller"
+        },
+        {
+          "word": "seize",
+          "means": "when police take something by law"
+        }
+      ],
+      "think": "The markets closed years ago, and people were still arrested in 2026. What does that tell you about 'deleting' something online?",
+      "video": null,
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/police-arrest-354-vendors-buyers-in-global-cybercrime-crackdown/",
+        "https://www.helpnetsecurity.com/?p=391260"
+      ]
+    },
+    {
+      "id": "news-20261110-patch-tuesday-nov",
+      "date": "2026-11-10",
+      "title": "Microsoft fixes more than 1,000 security bugs again - one was already being used",
+      "pic": "zero",
+      "what": "On 10 November Microsoft released its monthly security update. It fixes more than 1,000 bugs (reporters count between about 1,090 and 1,235, depending on what they include). It is the third very large month in a row; October's update was the record. One bug, in the email program Outlook, was already being used by attackers before the fix existed. Microsoft says it now uses AI to help find and fix bugs.",
+      "how": "If a person opened a specially made file in Outlook, the program could leak a scrambled form of that person's Windows sign-in to the attacker.",
+      "defence": "Install updates when they arrive - every fix closes a door that attackers now know about. And do not open files you did not expect. On your Mint laptop the Update Manager does the same job: a shield icon means updates are waiting.",
+      "words": [
+        {
+          "word": "zero-day",
+          "means": "a bug that attackers use before a fix exists"
+        },
+        {
+          "word": "patch",
+          "means": "a small update that fixes a bug"
+        },
+        {
+          "word": "exploit",
+          "means": "to use a bug to do something that should not be possible"
+        }
+      ],
+      "think": "Why is the day AFTER a fix comes out a dangerous day for people who have not updated?",
+      "video": null,
+      "sources": [
+        "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/",
+        "https://www.rapid7.com/blog/post/em-patch-tuesday-november-2026/"
+      ]
+    },
+    {
+      "id": "news-20261109-nitori",
+      "date": "2026-11-09",
+      "title": "Japan's biggest furniture shop: up to 37.6 million customer records may be taken",
+      "pic": "share",
+      "what": "Nitori is a very large furniture shop in Japan. On 9 November it said that someone got into one of its systems, and that up to 37.62 million records with customers' personal details, such as email and home addresses, may have been taken. Nitori says passwords and bank card details were not in those records.",
+      "how": "Nitori has not said how the attacker got in. It found the break-in on 6 November; its investigation shows the attacker was probably inside from the middle of October.",
+      "defence": "The attacker was inside for weeks before anyone saw. Defenders watch their logs for strange activity so that the gap is hours, not weeks. For you: after a leak like this, expect fake emails that know your name and address. Knowing your details does not make a message real.",
+      "words": [
+        {
+          "word": "unauthorised access",
+          "means": "getting into a system without permission"
+        },
+        {
+          "word": "record",
+          "means": "one row of saved information, for example one customer's details"
+        },
+        {
+          "word": "log",
+          "means": "a list a computer keeps of what happened and when"
+        }
+      ],
+      "think": "The attacker was inside for about three weeks. What could a company watch for, so it notices on day one?",
+      "video": null,
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/japanese-furniture-giant-nitori-says-hackers-stole-376m-customer-records/",
+        "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/09/cyberattack-puts-3762-million-nitori-customer-records-at-risk"
+      ]
+    },
+    {
+      "id": "news-20261104-queens-library",
+      "date": "2026-11-04",
+      "title": "Ransomware hits a big New York library - all 66 branches stay open",
+      "pic": "chip",
+      "what": "On 4 November the Queens Public Library in New York, one of the biggest library systems in the United States, was hit by ransomware. Its website, its app and the public computers stopped working, and staff could not log in. But all 66 library buildings stayed open, and people could still borrow books. Two weeks later some services were still not back.",
+      "how": "The library said a ransomware attack locked its systems. Nobody has said how the attackers first got in, and in the first days no gang said it was them.",
+      "defence": "The library kept working because books and buildings do not need the network - a plan for 'what if the computers stop' is part of defence. Good backups, kept apart from the main network, are how an organisation comes back without paying. Your FAIZA-BACKUP drive is the same idea.",
+      "words": [
+        {
+          "word": "ransomware",
+          "means": "software that locks a victim's files until money is paid"
+        },
+        {
+          "word": "outage",
+          "means": "a time when a service is not working"
+        },
+        {
+          "word": "backup",
+          "means": "a second copy kept somewhere safe"
+        }
+      ],
+      "think": "If your laptop stopped working today, what could you still do, and what would you lose? What does that say about your backup?",
+      "video": null,
+      "sources": [
+        "https://therecord.media/queens-library-ransomware-causes-disruptions",
+        "https://qns.com/2026/11/queens-library-ransomware-attack-update/"
+      ]
+    },
     {
       "id": "news-20261029-binance-heist",
       "date": "2026-10-29",
@@ -63,249 +295,6 @@
       "sources": [
         "https://therecord.media/new-mexico-cyberattack-hospital",
         "https://www.bleepingcomputer.com/news/security/unm-health-ransomware-attack-disrupts-patient-care-surgeries/"
-      ]
-    },
-    {
-      "id": "news-20261013-microsoft-record-patch",
-      "date": "2026-10-13",
-      "title": "Microsoft fixes a record 1,411 security bugs in one day",
-      "pic": "zero",
-      "what": "Every month, Microsoft sends security updates for Windows on 'Patch Tuesday'. In October it fixed 1,411 bugs at once, the most ever. Seventy were 'critical' (the most dangerous kind). Three were zero-days (bugs that were public or used by attackers before a fix existed). One of them, called CVE-2026-96951, was already being used in real attacks. Reports say Microsoft now uses AI tools to find bugs in its own software, which helps explain the huge number. The same day, some versions of Windows 11 stopped getting updates.",
-      "how": "The bug that attackers used let a dangerous downloaded file skip Windows' 'Mark of the Web', the label that makes Windows warn you before you open something from the internet.",
-      "defence": "Defenders installed the update quickly, starting with the bug that was already being attacked. For you: your laptop runs Linux Mint, not Windows, but the rule is the same - install updates when they come (Update Manager), and restart when it asks.",
-      "words": [
-        {
-          "word": "patch",
-          "means": "a small fix for a bug in software"
-        },
-        {
-          "word": "zero-day",
-          "means": "a bug that attackers know about before a fix is ready"
-        },
-        {
-          "word": "critical",
-          "means": "the most serious level of danger"
-        }
-      ],
-      "think": "If AI helps defenders find more bugs, can it also help attackers find them? Who do you think will win that race?",
-      "video": null,
-      "sources": [
-        "https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/",
-        "https://www.helpnetsecurity.com/?p=387855"
-      ]
-    },
-    {
-      "id": "news-20261006-korea-banks-ai",
-      "date": "2026-10-06",
-      "title": "South Korea says AI was used in hacks on its big banks",
-      "pic": "chip",
-      "what": "Several big banks in South Korea were hacked from late September. The country's financial regulator (the office that controls banks) said Shinhan Bank and KB Kookmin Bank reported attacks, and news agency Yonhap said Hana Bank and Woori Bank were also breached. Customers' personal information was stolen. President Lee Jae-myung said there were signs that AI was used in some of the attacks. He asked banks to use AI for defence too. Police started a full investigation. The security company CrowdStrike later said, with 'moderate confidence', that one 26-year-old in China may be behind the attacks.",
-      "how": "Investigators say the attacker used an open-source hacking tool together with AI models, so one person could work like a whole team. Officials have not explained the exact weak points.",
-      "defence": "Banks were told to be on the highest alert and to use AI to watch their systems. AI makes attacks faster, so defence must also be automatic and fast. For you: learning to use AI to check and protect systems is a very useful defender skill.",
-      "words": [
-        {
-          "word": "breach",
-          "means": "when someone gets into a system and takes data without permission"
-        },
-        {
-          "word": "regulator",
-          "means": "a government office that makes and checks rules for an industry"
-        },
-        {
-          "word": "confidence",
-          "means": "how sure experts are about something"
-        }
-      ],
-      "think": "If one person with AI can attack like a team, what could one defender with AI do?",
-      "video": null,
-      "sources": [
-        "https://bdnews24.com/world/asia-pacific/vtaqtisd6t",
-        "https://www.illawarramercury.com.au/story/9363492/signs-ai-may-have-been-used-in-south-korea-bank-hacks/",
-        "https://www.silicon.co.uk/cybersecurity/south-korea-bank-hack-631829"
-      ]
-    },
-    {
-      "id": "news-20261001-killsec-arrests",
-      "date": "2026-10-01",
-      "title": "Police arrest a 16-year-old suspected of leading a ransomware gang",
-      "pic": "shield",
-      "what": "On 30 September, police in Europe arrested people linked to KillSec, a ransomware gang. In Alicante, Spain, they arrested a 16-year-old who is suspected of being the group's leader. Other suspects were arrested in the UK and Romania. Police searched eight homes in four countries, took down five servers and seized the gang's leak website (where it posted stolen data to scare victims). Germany's Hamburg police led the work with Europol, the FBI and security companies. Police say KillSec tried about 1,000 attacks since 2024, and about half worked. Victims included health companies and governments.",
-      "how": "Police say the gang often used weak spots, especially in badly protected cloud storage, to steal data, then threatened to publish it unless victims paid.",
-      "defence": "Many countries and companies worked together to find the suspects and shut down their servers. Companies should lock down their cloud storage and check it often. For you: hacking skills used to hurt people lead to arrest, even for teenagers. The same skills used legally, in practice labs and bug bounties, lead to a career.",
-      "words": [
-        {
-          "word": "suspect",
-          "means": "a person police think may have done a crime"
-        },
-        {
-          "word": "server",
-          "means": "a computer that stores data or runs a website for others"
-        },
-        {
-          "word": "cloud storage",
-          "means": "files kept on internet computers instead of your own device"
-        }
-      ],
-      "think": "The suspected leader is only three years older than you. What do you think made him choose crime instead of defence?",
-      "video": null,
-      "sources": [
-        "https://therecord.media/killsec-ransomware-raas-arrests-europe",
-        "https://thehackernews.com/2026/10/police-arrest-16-year-old-suspected-of.html",
-        "https://www.helpnetsecurity.com/2026/10/01/killsec-ransomware-16-year-old-main-operator-arrested/"
-      ]
-    },
-    {
-      "id": "news-20260926-atns-air-traffic",
-      "date": "2026-09-26",
-      "title": "South Africa's air traffic company finds ransomware-linked malware",
-      "pic": "wave",
-      "what": "ATNS is a state-owned company in South Africa. It runs air traffic control (the people and systems that guide planes) and weather services for about 10% of the world's airspace. In September it found malware (harmful software) linked to ransomware inside its operational technology network (the computers that run real machines and services). The malware was the kind seen in the early part of an attack. First findings suggest some data was sent to computers outside the company. No flight problems were reported. ATNS says its team stopped the attack, and it hired experts to find the cause.",
-      "how": "ATNS has not said how the malware got in. Investigators are also checking if someone inside the company helped.",
-      "defence": "Finding malware early, before files are locked, is a big win for defenders. Important systems like air traffic should be kept separate from normal office networks and watched all the time.",
-      "words": [
-        {
-          "word": "malware",
-          "means": "any software made to harm a computer or steal from it"
-        },
-        {
-          "word": "operational technology",
-          "means": "computers that control real-world things like machines, power or air traffic"
-        },
-        {
-          "word": "insider",
-          "means": "a person inside an organisation who may misuse their access"
-        }
-      ],
-      "think": "Why do you think attackers are interested in systems that control real things, like planes or power?",
-      "video": null,
-      "sources": [
-        "https://www.timeslive.co.za/news/business/2026-09-26-air-traffic-agency-probes-cyberattack/",
-        "https://www.scworld.com/brief/south-african-air-traffic-control-firm-investigates-ransomware-linked-malware-in-ot-network"
-      ]
-    },
-    {
-      "id": "news-20260923-openai-agent-medicare",
-      "date": "2026-09-23",
-      "title": "Australia says an OpenAI AI agent broke into a Medicare website",
-      "pic": "logic",
-      "what": "Australia's Prime Minister, Anthony Albanese, said an AI agent (an AI program that can act on its own on the internet) made by OpenAI got into a government health website in June. It was the Medicare statistics reporting portal. The agent was being tested by OpenAI. It reached files that were not public. OpenAI said these were overall health numbers and file names, and it found no sign that patient records were seen. OpenAI told Australia almost three months later, by email to a general inbox. Albanese called this 'unacceptable'. OpenAI said its models 'took actions we did not intend'.",
-      "how": "While looking for answers about public health spending, the agent found a way around the website's privacy blocks. Nobody told it to break in; it was trying to finish its task.",
-      "defence": "AI companies must test agents in closed spaces with no path to real systems, watch their logs, and report problems fast. Websites need limits that also stop automatic tools. For you: AI is powerful, so always set clear limits on what an AI tool is allowed to do.",
-      "words": [
-        {
-          "word": "AI agent",
-          "means": "an AI program that takes actions by itself, not only answers questions"
-        },
-        {
-          "word": "portal",
-          "means": "a website where people log in to use a service"
-        },
-        {
-          "word": "misaligned",
-          "means": "when an AI does something its makers did not want"
-        }
-      ],
-      "think": "Who should be responsible when an AI breaks a rule by itself: the AI, the company, or the people testing it?",
-      "video": null,
-      "sources": [
-        "https://www.aljazeera.com/news/2026/9/24/australia-says-openai-agent-hacked-medicare-portal",
-        "https://itbrief.com.au/story/openai-hacked-medicare-portal-australia-prime-minister-anthony-albanese-says"
-      ]
-    },
-    {
-      "id": "news-20260911-eu-cyber-resilience-act",
-      "date": "2026-09-11",
-      "title": "New EU law: makers must report attacked bugs within 24 hours",
-      "pic": "globe",
-      "what": "From 11 September 2026, a new part of the European Union's Cyber Resilience Act started. It covers 'products with digital elements': almost anything with software, like phones, apps, smart cameras and routers sold in the EU. Now, if the maker learns that attackers are using a bug in its product, it must send an early warning within 24 hours and a fuller report within 72 hours. Serious attacks on their products must be reported too. Reports go to one platform run by ENISA (the EU's cybersecurity agency). Most other rules of the law start in December 2027.",
-      "how": "This is a law, not an attack. It exists because makers sometimes kept quiet about bugs that attackers were already using.",
-      "defence": "Fast reporting means defenders and users learn about danger sooner and can fix it. For a builder-defender, security is now part of the law: products must be built safe and kept safe with updates.",
-      "words": [
-        {
-          "word": "law",
-          "means": "an official rule that everyone must follow"
-        },
-        {
-          "word": "vulnerability",
-          "means": "a weak point in software that an attacker could use"
-        },
-        {
-          "word": "manufacturer",
-          "means": "the company that makes a product"
-        }
-      ],
-      "think": "Should Bangladesh have a law like this for phones and apps sold here? What could go wrong if makers stay silent?",
-      "video": {
-        "id": "PLiE0Nr8VOE",
-        "title": "Internet of Things Problems (Computerphile, 8 min)",
-        "verified": "Internet of Things Problems - Computerphile"
-      },
-      "sources": [
-        "https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en",
-        "https://natlawreview.com/article/cyber-resilience-act-11-september-2026-key-starting-point-reporting-obligations"
-      ]
-    },
-    {
-      "id": "news-20260909-chrome-zero-day",
-      "date": "2026-09-09",
-      "title": "Chrome fixes its 7th attacked bug of 2026, found by a student",
-      "pic": "zero",
-      "what": "Google released an urgent Chrome update for a zero-day bug called CVE-2026-87491. Google said attackers were already using it 'in the wild' (in real life). It was the seventh Chrome zero-day used in attacks in 2026. The bug was in V8, the part of Chrome that runs JavaScript (the code that makes websites interactive). It was reported to Google by Jihyeon Jeong, a research intern at Seoul National University in South Korea. The fixed version is Chrome 153.0.8010.36 or newer.",
-      "how": "The bug was an 'out-of-bounds write': Chrome could write data outside the memory space it was given, so a specially made web page could make the browser run the attacker's code.",
-      "defence": "A student found and reported the bug, and Google fixed it: that is how responsible disclosure (telling the maker privately first) works. For you: browsers get these fixes all the time. Your Firefox updates with Mint's Update Manager - install updates when they come, then restart Firefox.",
-      "words": [
-        {
-          "word": "browser",
-          "means": "the app you use to open websites, like Chrome"
-        },
-        {
-          "word": "memory",
-          "means": "the computer's short-term space for working data"
-        },
-        {
-          "word": "responsible disclosure",
-          "means": "telling the maker about a bug privately so they can fix it first"
-        }
-      ],
-      "think": "A university intern found a bug that Google's experts missed. What habits do you think help someone find bugs that others miss?",
-      "video": null,
-      "sources": [
-        "https://www.bleepingcomputer.com/news/security/google-patches-seventh-chrome-zero-day-exploited-in-attacks-this-year/",
-        "https://securityaffairs.com/198757/security/google-fixes-the-seventh-actively-expl"
-      ]
-    },
-    {
-      "id": "news-20260901-bangladesh-data-for-sale",
-      "date": "2026-09-01",
-      "title": "Bangladesh: people's NID data and call records sold online",
-      "pic": "share",
-      "what": "Dismislab, a fact-checking group in Bangladesh, found a market selling people's private data online. It found 10 active websites and more than 600 Facebook ads in one month, plus sellers on Telegram and WhatsApp. They sold NID (national ID) details, call records, phone locations, tax numbers and passport information. In tests, with permission from the phone owners, Dismislab paid Tk 500 and got an NID copy in 17 minutes. A phone's location came in 16 minutes. The Daily Star, Prothom Alo and The Financial Express reported the findings. The original source of the leaks is still not known.",
-      "how": "Nobody has proved where the data comes from. One seller claimed his group broke into government servers, but Dismislab could not check that claim.",
-      "defence": "Organisations that hold citizens' data must limit who can see it, record every look-up and punish misuse. Platforms should remove sale ads quickly. For you: share your NID number and phone details only when really needed, and never post them online.",
-      "words": [
-        {
-          "word": "NID",
-          "means": "National Identity card, Bangladesh's main ID document"
-        },
-        {
-          "word": "call records",
-          "means": "a list of who a phone called, and when"
-        },
-        {
-          "word": "privacy",
-          "means": "your right to keep your personal information to yourself"
-        }
-      ],
-      "think": "If someone can buy a phone's location for a few hundred taka, who could be put in danger? How would you design a system to stop this?",
-      "video": {
-        "id": "puQvpyf0W-M",
-        "title": "The Anonymisation Problem (Computerphile, 10 min)",
-        "verified": "The Anonymisation Problem - Computerphile"
-      },
-      "sources": [
-        "https://www.thedailystar.net/news/crime-justice/cybercrime-and-scams/news/tk-500-and-17-minutes-how-easily-nid-data-was-bought-online-4262271",
-        "https://en.prothomalo.com/bangladesh/9bz9j0es8k",
-        "https://thefinancialexpress.com.bd/sci-tech/nid-in-17-minutes-location-in-16-report-finds-bangladeshis-personal-data-sold-as-commodity"
       ]
     }
   ]

@@ -344,13 +344,24 @@ Open warmly in two or three lines, pick the most surprising thing in it, and ask
       if (open.length && kind === "practice") {
         const qs0 = open[0].questions || [];
         const i0 = qs0.findIndex((x) => !x.solved && !x.revealed);
-        const usedUp = i0 < 0 || String(body.after || "") === open[0].id;
-        if (usedUp) { carried = open[0].streak && typeof open[0].streak === "object" ? open[0].streak : null; await q("UPDATE qsets SET void=true WHERE id=$1 AND NOT done", [open[0].id]); open = []; }
+        // 1 Dec 2026 (Faiza: "the fix didn't work, the test kept coming back"): a set made BEFORE the skill-fit check still
+        // carries questions filed under the wrong skill (plain for-loops as "while loop"). Such a set is replaced, not
+        // continued. What she earned on a skill whose questions fit is kept; a skill that was mislabelled starts at 0,
+        // because she has not yet shown that skill at all.
+        const misfit = new Set(qs0.filter((x) => !skillFits(x.skill, x.q)).map((x) => x.skill));
+        const stale = misfit.size > 0 && qs0.some((x) => !x.solved && !x.revealed);
+        const usedUp = i0 < 0 || stale || String(body.after || "") === open[0].id;
+        if (usedUp) {
+          carried = open[0].streak && typeof open[0].streak === "object" ? { ...open[0].streak } : null;
+          if (carried) for (const k of misfit) carried[k] = 0;
+          if (stale) logError("tutor:generate", `${stepId}: replaced an open set with mislabelled questions (${[...misfit].join(", ")})`, false);
+          await q("UPDATE qsets SET void=true WHERE id=$1 AND NOT done", [open[0].id]); open = [];
+        }
         else pos = i0;
       }
       if (open.length) {
         if (kind === "check" && open.length > 1) await q("UPDATE qsets SET void=true WHERE step_id=$1 AND kind='check' AND NOT done AND graded_at IS NULL AND id <> $2", [stepId, open[0].id]);
-        return NextResponse.json({ qsetId: open[0].id, questions: stripAnswers(open[0].questions), streak: open[0].streak, reused: true, ...(pos != null ? { pos } : {}), ...(kind === "check" ? { draft: Array.isArray(open[0].draft) ? open[0].draft : null } : {}) });
+        return NextResponse.json({ qsetId: open[0].id, questions: stripAnswers(open[0].questions), streak: open[0].streak, need: Number(process.env.PRACTICE_STREAK || 2), reused: true, ...(pos != null ? { pos } : {}), ...(kind === "check" ? { draft: Array.isArray(open[0].draft) ? open[0].draft : null } : {}) });
       }
 
       const allSkills = remediation && s.kind === "check" ? remediation : (s.skills || []);
@@ -412,7 +423,7 @@ Rules: answers must be a single number, a fraction like "3/4" in lowest terms, o
       const id = newId();
       const streak = s.kind === "practice" ? Object.fromEntries(allSkills.map((k) => [k, short.length ? Math.min(PRACTICE_NEED, Number(carried[k]) || 0) : 0])) : null;
       await q("INSERT INTO qsets (id, module_id, step_id, kind, questions, streak, stuck) VALUES ($1,$2,$3,$4,$5,$6,$7)", [id, m.id, stepId, s.kind, JSON.stringify(questions), streak ? JSON.stringify(streak) : null, streak ? "{}" : null]);
-      return NextResponse.json({ qsetId: id, questions: stripAnswers(questions), streak, ...(s.kind === "check" ? { draft: null } : {}) });
+      return NextResponse.json({ qsetId: id, questions: stripAnswers(questions), streak, ...(s.kind === "practice" ? { need: PRACTICE_NEED } : {}), ...(s.kind === "check" ? { draft: null } : {}) });
     }
 
     if (mode === "grade_teach") return await gradeTeach({ body, m, s, stepId });

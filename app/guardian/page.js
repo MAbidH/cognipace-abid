@@ -1,3 +1,4 @@
+import { LABS } from "../../lib/labs";
 import { isGuardian } from "../../lib/auth";
 import { q } from "../../lib/db";
 import { localYmd, localWeekday } from "../../lib/time";
@@ -257,7 +258,7 @@ async function GuardianInner() {
   const offWant = cur ? packSteps(allModules(), { module_id: cur.id, step_index: cur.step_index }, PACK_STEPS) : [];
   const offReady = offWant.filter((x) => offHave.has(x.s.id)).length;
   // THE SCHOOL DAY (3 Nov 2026, lib/day.js + lib/mathdrill.js): start/end, desk check, movement breaks, speed targets.
-  const [sdRows, agreeRows, vidVotes, ret] = await Promise.all([
+  const [sdRows, agreeRows, vidVotes, ret, labRows] = await Promise.all([
     q(`SELECT to_char(x.day, 'YYYY-MM-DD') AS day, d.started_at, d.ended_at, d.desk, d.moves, t.drill_wpm, t.math_score, t.math_seconds
        FROM (SELECT day FROM school_day UNION SELECT day FROM typing WHERE math_done OR drill_done) x
        LEFT JOIN school_day d ON d.day = x.day LEFT JOIN typing t ON t.day = x.day
@@ -265,6 +266,7 @@ async function GuardianInner() {
     q("SELECT version, her_words, at FROM agreement ORDER BY id DESC LIMIT 1").catch(() => []),
     q("SELECT step_id, url, vote, at FROM video_votes ORDER BY at DESC LIMIT 60").catch(() => []),
     retention().catch(() => null), // the practice spine (9 Nov 2026)
+    q("SELECT lab, count(*)::int AS n, max(at) AS last FROM lab_missions GROUP BY lab ORDER BY max(at) DESC").catch(() => []), // the Lab (29 Nov 2026)
   ]);
   // THE MATHS BLOCK (25 Nov 2026, lib/mathsBlock.js): fluency, retention of maths skills, stretch problems, paper, puzzles.
   const mathsToday = (await q("SELECT ((now() AT TIME ZONE 'Asia/Dhaka')::date)::text AS d").catch(() => [{ d: localYmd() }]))[0].d;
@@ -476,6 +478,7 @@ If she goes quiet, ask her what she is building - she has answers. If you can sh
                 <td>{r.drill_wpm != null ? <span style={{ color: r.drill_wpm >= wt ? "var(--lime)" : undefined }}>{r.drill_wpm} / {wt} wpm</span> : "-"}</td>
                 <td>{r.math_score != null ? <span style={{ color: r.math_score >= mt.score && r.math_seconds <= mt.seconds ? "var(--lime)" : undefined }}>{r.math_score}/20 · {Math.floor(r.math_seconds / 60)}:{String(r.math_seconds % 60).padStart(2, "0")}</span> : "-"}</td></tr>); })}</tbody></table>
         )}
+        <div className="small" style={{ marginTop: 10 }}><b>The Lab - missions done</b> ({(labRows || []).reduce((t, r) => t + r.n, 0)} of {Object.keys(LABS).length * 3}): {(labRows || []).length === 0 ? <span className="soft">nothing yet. Six labs on her Lab page (loops, fractions, decimals, molecules, atoms, reactions), three missions each; a mission ticks only when she has really done it.</span> : (labRows || []).map((r) => <span key={r.lab} style={{ marginRight: 12 }}>{LABS[r.lab]?.title || r.lab} <b style={{ color: r.n === 3 ? "var(--lime)" : undefined }}>{r.n}/3</b></span>)}</div>
         <div className="small" style={{ marginTop: 10 }}><b>Step videos - her verdict</b> ({vidVotes.length} voted): {vidVotes.length === 0 ? <span className="soft">nothing yet. Under every video she can tap Useful / Too long / Not about this; what she marks shows here.</span> : null}</div>
         {vidVotes.length > 0 && <table className="small" style={{ marginTop: 4 }}><thead><tr><th>step</th><th>video</th><th>verdict</th><th>when</th></tr></thead><tbody>
           {vidVotes.map((v) => <tr key={v.step_id + v.url}><td className="mono">{v.step_id}</td><td>{vidTitle(v.step_id, v.url)}</td><td style={{ color: v.vote === "useful" ? "var(--lime)" : "var(--amber)" }}>{v.vote === "useful" ? "useful" : v.vote === "long" ? "too long" : "not about this"}</td><td>{fmtDateTime(v.at)}</td></tr>)}

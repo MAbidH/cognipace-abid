@@ -12,7 +12,7 @@ export default function PageKeys() {
   useEffect(() => {
     const onKey = (e) => {
       if (!e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey) return;
-      const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || "");
+      const m = /^(?:Digit|Numpad)([0-9])$/.exec(e.code || "");
       if (!m) return;
       const hit = PAGE_KEYS.find(([n]) => n === m[1]);
       if (!hit) return;

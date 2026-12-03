@@ -9,6 +9,7 @@ import { waitForInternet } from "./Offline";
 import { api, streamTutor, reportFail, cleanMarkers, store } from "./tutorStream";
 import { localDayIndex } from "../lib/time";
 import { warmupDone } from "./warmup";
+import { StepLab } from "./Labs";
 import { StartSchool, MoveBreak, EndSchool, StepToast, Confetti, GoalReached } from "./SchoolDay";
 
 /* api / streamTutor / reportFail / the marker filter live in ./tutorStream (29 Oct 2026), shared with the Wonder and
@@ -919,6 +920,8 @@ function Chat({ m, step, onDone, ctx, skill, onStepDone, history, stepDone }) {
       )}
     </>
   ) : null;
+  /* A lab for this step (29 Nov 2026): a model she changes with her own hands, above the chat. See lib/labs.js. */
+  const lab = step.lab ? <StepLab id={step.lab} /> : null;
   /* Links for this step (Abid, 9 Oct 2026, after the Firefox download went wrong): every download or sign-up a step
      needs is a button here - the right file, from the maker, in one click. She never types an address or searches for
      an installer. Internal links (/api/...) open in this tab; everything else in a new one. */
@@ -940,11 +943,11 @@ function Chat({ m, step, onDone, ctx, skill, onStepDone, history, stepDone }) {
   // Code steps: the editor sits beside the conversation, like an IDE with an assistant panel.
   if (step.kind === "code") return (
     <div className="codegrid">
-      <div className="chatcol">{links}{media}{chat}</div>
+      <div className="chatcol">{links}{media}{lab}{chat}</div>
       <div className="side"><Python starter={step.starter} storageKey={step.id} onChange={(v) => { code.current = v; }} onOutput={(out) => { if (!blocked) send(`[program output]\n${out}`, false, "thinking", null, { run: true }); }} /></div>
     </div>
   );
-  return <>{links}{media}{chat}</>;
+  return <>{links}{media}{lab}{chat}</>;
 }
 
 /* ---------- Self-study card (29 Oct 2026): when the tutor cannot help right now (the server marks its reply with
@@ -1039,7 +1042,7 @@ function Practice({ m, step, onDone }) {
   const [val, setVal] = useState("");
   const [hint, setHint] = useState(null);
   const [help, setHelpRaw] = useState(() => store.get(`practicehelp:${step.id}`)); // the help detour survives a recess / reload
-  const [need, setNeed] = useState(3);
+  const [need, setNeed] = useState(2);
   const [busy, setBusy] = useState(false);   // 29 Oct 2026 (review M2): two Enters used to count two answers
   const [note, setNote] = useState(null);
   const setI = (n) => { setIRaw(n); if (set?.qsetId) store.set(practiceKey(set.qsetId), n); };
@@ -1052,7 +1055,8 @@ function Practice({ m, step, onDone }) {
     if (Array.isArray(r.answered)) { const first = r.questions.findIndex((_, k) => !r.answered[k]); if (first >= 0 && !Number.isInteger(r.pos)) pos = first; }
     return Math.max(0, Math.min(pos, Math.max(0, n - 1)));
   };
-  const accept = (r) => { setSet(r); const p = startAt(r); setIRaw(p); store.set(practiceKey(r.qsetId), p); };
+  // 1 Dec 2026: the server says how many in a row it needs (2); the page used to show "3" until the first answer.
+  const accept = (r) => { if (Number(r.need) > 0) setNeed(Number(r.need)); setSet(r); const p = startAt(r); setIRaw(p); store.set(practiceKey(r.qsetId), p); };
 
   // The questions come from the server; if that fails she sees why and a button, never a page that waits forever (6 Oct 2026).
   const [loadErr, setLoadErr] = useState(null);
@@ -1080,6 +1084,7 @@ function Practice({ m, step, onDone }) {
     if (r.qsetId && r.qsetId !== set.qsetId) { store.del(practiceKey(set.qsetId)); accept(r); return; }
     if (r.qsetId && r.qsetId === set.qsetId) {
       const p = Number.isInteger(r.pos) ? r.pos : -1;
+      if (Number(r.need) > 0) setNeed(Number(r.need));
       if (p >= 0 && p < r.questions.length && p !== i) { setSet(r); setI(p); return; }
       const left = Object.entries(r.streak || set.streak || {}).filter(([, n]) => n < need).map(([k]) => k);
       // One help detour per used-up set - never a loop of detours either.

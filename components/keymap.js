@@ -10,6 +10,7 @@ export const PAGE_KEYS = [
   ["7", "/arena", "Arena"],
   ["8", "/voice", "My voice"],
   ["9", "/meet", "Meet"],
+  ["0", "/lab", "Lab"],
 ];
 export const keyLabel = (n) => `Alt+Shift+${n}`;
 export const keyFor = (href) => PAGE_KEYS.find(([, h]) => h === href)?.[0] || null;
